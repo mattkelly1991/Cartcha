@@ -1,0 +1,24 @@
+m_fast: bubiz, dovav, kurob, zidur, perut, sigez
+m_stupid: ginel, deteb, vigun, mibus, vodif, guput
+m_round: gitet, tuzeb, fivag, masiv, fonus, mizom
+m_tiny: gokab, dovav, favov, lagel, misab, pipup
+m_sour: vavud, gavus, zadog, gakog, kapag, sakek
+m_dangerous: gopon, dafus, remod, ramer, ziven, daguz
+m_wet: gitel, tibup, binak, sigam, tuvep, vevis
+m_expensive: bomiz, nadob, timuv, movak, fesig, zevak
+m_royal: dubod, dibab, munez, kisof, torol, lefir
+m_loud: tifet, sipug, gisos, kavip, malop, kotep
+m_cold: fabot, gitan, rovek, livif, nikos, nilis
+m_sleepy: kopet, keres, rozir, ruveg, neveg, nivef
+m_ancient: bopiv, dogup, ribus, rotib, sozof, sorof
+m_magical: gurad, nonop, vorek, femof, meset, zifal
+m_evil: pavik, tunus, fobol, basol, fagud, zinur
+m_heavy: sutit, fetof, futup, faruv, kukuz, negog
+c_spicy: twou, pla, flong, queemb, fnooff, snaenk
+m_slippery: tadur, nigod, norut, bimez, pusot, lupig
+c_stupid: dret, vrau, oui, glyaz, glaush, floald
+m_gentle: gokuv, fazuk, veroz, pimap, mikat, sufud, losan
+c_magic: trut, braux, throoss, ykoang, wuxamb, wuxoop
+m_sharp: bukoz, kanub, fabat, felim, fazuk, zital
+c_ancient: kra, snou, cloox, zziss, thrae, thraunk
+m_spicy: labub, nogut, daner, gutod, zuvob, zulef

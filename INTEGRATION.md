@@ -9,7 +9,7 @@ The only things you ever *need* to fill in:
 
 | Blank | Where | What |
 |-------|-------|------|
-| **LLM endpoint** | server | Any OpenAI-compatible `/chat/completions` URL (optional — falls back to the built-in battery) |
+| **LLM endpoint** | server | Any OpenAI-compatible `/chat/completions` URL (optional — renders worlds as prose; without it you get demo-grade template worlds) |
 | **LLM token** | server | API key for that endpoint |
 | **Success redirect** | widget | Where to send a verified visitor (`data-redirect`) |
 
@@ -51,16 +51,23 @@ That's it. `data-api-base` is where your server mounted the endpoint (step B);
 
 ### How does an AI actually solve it?
 
-The widget shows the challenge and exposes it for an automated agent:
+The widget shows the challenge and exposes it for an automated agent. The default **world**
+challenge is a generated town chronicle plus ~15 multi-hop questions, answered before a deadline:
 
 ```js
-const c = window.cartcha.challengeData;      // { challengeId, items, instructions }
-// rank each item's tokens LEAST -> MOST of item.prop, then:
-await window.cartcha.submit({ [itemId]: [orderedTokens, ...] });
+const c = window.cartcha.challengeData;
+// { challengeId, type: 'world', passage, questions: [{id, q}], minCorrect, deadlineMs }
+await window.cartcha.submit({ q1: 'Saveg', q2: 'Vask', /* ... one word per question */ });
 ```
 
-There are no "solve" buttons and no hints — a human staring at the toggle is stuck, which
-is the whole point. Only something with the shared LLM prior can rank the tokens.
+A frontier LLM answers in one call in ~10–30 s. A person reading 900 words and chasing 15
+multi-hop lookups takes far longer than the 90 s deadline, and hand-written parsers fail on
+LLM-rendered prose (Exp 19). The legacy **ranking** challenge (`challengeType: 'ranking'`) uses
+`{ [itemId]: [orderedTokens] }` instead.
+
+> **Honest limits:** a human who pastes the challenge into ChatGPT passes; that's true of every
+> text-only scheme. Demo mode renders worlds from public templates, so a template-aware script
+> can pass it. Use `self-hosted` for LLM-rendered prose.
 
 ---
 
@@ -91,12 +98,13 @@ This mounts the same three routes in **every** mode:
 
 The widget and routes never change — only where the minting/scoring happens.
 
-#### 1. `demo` — built-in battery (default, zero config)
+#### 1. `demo` — zero config
 
 ```js
 app.use('/cartcha', createCartchaRouter({ mode: 'demo' }));
 ```
-Ships the pre-validated golden battery. No network, no LLM, no key. Great for kicking the tyres.
+Template-rendered worlds (or the built-in ranking battery). No network, no LLM, no key. Great for
+kicking the tyres, **not** for real traffic: templates are public and scriptable.
 
 #### 2. `self-hosted` — bring your own LLM
 
@@ -111,9 +119,11 @@ app.use('/cartcha', createCartchaRouter({
   },
 }));
 ```
-CARTCHA mints + validates fresh keys on **your** infrastructure using **your** LLM. Nothing
-leaves your server except calls to your own endpoint. (If the LLM is unreachable it falls back
-to the static battery so you never hard-break.)
+CARTCHA uses **your** LLM to render each world as varied prose, then has it re-answer the
+questions from that prose and drops any question the render garbled. A small pool is kept warm
+(`CARTCHA_WORLD_POOL`). Nothing leaves your server except calls to your own endpoint. If no rendered
+world is ready (LLM down, or the pool drained by a burst), `/challenge` answers **503 + Retry-After**
+rather than serving scriptable template prose.
 
 #### 3. `hosted` — managed CARTCHA API *(pay-as-you-go, coming soon)*
 
@@ -149,16 +159,43 @@ if (valid) { /* grant access */ }
 | Option | Default | Meaning |
 |--------|---------|---------|
 | `mode` | `demo` (inferred) | `demo` · `self-hosted` · `hosted` |
-| `secret` | random per-process | HMAC secret for success tokens — **set this in production** |
-| `llm` | — | self-hosted: `{ endpoint, key, model }` for your minter |
+| `secret` | random per-process | HMAC secret for challenge ids, world seeds and success tokens — **set this in production** |
+| `llm` | — | self-hosted: `{ endpoint, key, model }` for your renderer/minter |
 | `hosted` | — | hosted: `{ url?, key }` for the managed API |
-| `threshold` | `0.4` | pass if mean Kendall-τ ≥ this |
-| `itemsPerChallenge` | `6` | golden keys per challenge |
+| `challengeType` | `world` | `world` · `ranking` (legacy) |
+| `world.deadlineMs` | `90000` | answers after this are rejected |
+| `world.minCorrect` | `13` | correct answers needed (of 15) |
+| `world.tier` | `1` | `2` adds 3-hop questions to raise the minimum-model bar |
+| `world.people` / `world.questions` | `30` / `15` | world size |
+| `receipts` | — | `{ trusted: { providerId: { publicKey, models? } }, require? }` — see below |
+| `threshold` | `0.4` | ranking: pass if mean Kendall-τ ≥ this |
+| `itemsPerChallenge` | `6` | ranking: keys per challenge |
 | `onReady` | — | callback `({ mode, minter, count })` when ready |
 
 All of these can also be supplied via environment variables — see `.env.example`.
 
-> ⚠️ **Security:** the answer is never sent to the client, challenges are one-shot and
-> time-boxed, and tokens are HMAC-signed. CARTCHA's strength comes from **cross-vendor**
-> LLM convergence — point the minter at several independent vendors for real traffic
-> (see `cartcha/providers/llm.js` and `docs/RESEARCH_NOTES.md`).
+### Optional: attested inference receipts (prototype)
+
+A behavioral pass shows *something that reasons like a capable LLM answered*. A receipt adds
+*an allowlisted inference provider signed that THIS model produced THIS response to a request
+containing THIS challenge*. Configure trusted provider keys (Ed25519, PEM):
+
+```js
+createCartchaRouter({
+  receipts: {
+    trusted: { 'acme-tee': { publicKey: fs.readFileSync('acme.pub.pem', 'utf8'), models: ['frontier-1'] } },
+    require: false, // true = reject submissions without a valid receipt
+  },
+});
+```
+
+The client then submits `{ challengeId, answers, receipt, rawRequest, rawResponse }`. The server
+checks the signature, that `rawRequest` hashes to the receipt and contains the `challengeId`, and
+that `rawResponse` hashes to the receipt and contains exactly the submitted answers. The result
+gains `provenance: { verified, provider, model }`. The receipt format is CARTCHA's own (see
+`cartcha/receipts.js`); real TEE gateways need a small adapter.
+
+> ⚠️ **Security:** answers never reach the client (they're re-derived from a secret seed at
+> verify time), challenges are one-shot and deadline-bound, and tokens are HMAC-signed. No
+> text-only scheme can tell an autonomous agent from a human relaying through an allowed model;
+> receipts prove *which model answered*, not *who asked*. See `docs/RESEARCH_NOTES.md` §9.3–9.5.

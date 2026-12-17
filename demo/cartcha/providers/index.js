@@ -25,6 +25,17 @@ function selectMinter() {
  */
 async function initMinter(core) {
   const minter = selectMinter();
+  if (core.CONFIG.challengeType === 'world') {
+    if (minter.name !== 'llm') {
+      console.warn(
+        '[cartcha] demo mode serves TEMPLATE-rendered worlds. Templates are public, so a template-aware ' +
+          'script can pass (Exp 19: 13/15). Use self-hosted mode for LLM-rendered prose.'
+      );
+      return { minter: 'template worlds (demo)', count: 0 };
+    }
+    const filled = await refillWorldPool(core);
+    return { minter: filled > 0 ? 'llm worlds' : 'llm worlds (render failing; 503 until ready)', count: filled };
+  }
   try {
     const keys = await minter.generateKeys();
     core.setKeyPool(keys);
@@ -40,4 +51,36 @@ async function initMinter(core) {
   }
 }
 
-module.exports = { initMinter, selectMinter, staticMinter, llmMinter };
+let refilling = null;
+
+/**
+ * Top the LLM-rendered world pool up to CARTCHA_WORLD_POOL (default 4). Safe to call often: at most
+ * one refill runs at a time, and failures fall back to the template renderer at mint time.
+ * @returns {Promise<number>} worlds added
+ */
+function refillWorldPool(core) {
+  if (refilling) return refilling;
+  const target = Number(process.env.CARTCHA_WORLD_POOL || 4);
+  refilling = (async () => {
+    let added = 0;
+    let attempts = 0;
+    while (core.worldPoolSize() < target && attempts++ < target * 2) {
+      try {
+        const rendered = await llmMinter.renderWorld(core.newWorld(), { minQuestions: core.CONFIG.world.minCorrect });
+        if (rendered) {
+          core.addRenderedWorld(rendered);
+          added++;
+        }
+      } catch (err) {
+        console.warn(`[cartcha] world render failed (${err.message}); /challenge returns 503 until it recovers.`);
+        break;
+      }
+    }
+    return added;
+  })().finally(() => {
+    refilling = null;
+  });
+  return refilling;
+}
+
+module.exports = { initMinter, selectMinter, refillWorldPool, staticMinter, llmMinter };

@@ -67,8 +67,11 @@ effectively impossible for everything else.
 2. **⚖️ Asymmetry (the "factoring" ideal).** Hard to produce, trivial to verify. The expensive work happens
    once, up front; checking an answer should be cheap.
 
-3. **⏱️ No timers.** Difficulty must be *intrinsic*, not *temporal*. We don't beat humans with a stopwatch —
-   we beat them with a question they fundamentally cannot answer.
+3. **⏱️ ~~No timers.~~ A generous deadline (revised Dec 2026).** We wanted difficulty to be purely
+   intrinsic. Exp 17–18 showed the intrinsic options fail: humans share the "LLM prior" and scripts can
+   learn it, and frontier models refuse to build human-opaque channels. So CARTCHA now combines
+   *intrinsic* difficulty for scripts (reading comprehension over freshly LLM-written prose) with a
+   *deadline* for humans (90 s for work a frontier model does in ~15 s).
 
 4. **🎲 Dynamic & single-use.** Every challenge is freshly generated and never repeats. Knowing one answer
    never grants future access.
@@ -95,8 +98,9 @@ How long a pass stays valid is the operator's dial: short = tight security, long
 ## ▶️ Try the Demo
 
 There's a working demo in [`demo/`](demo/) — a reCAPTCHA-style widget whose toggle reads
-**"I am not a human."** Click it and a challenge appears (rank sets of nonsense tokens by a
-property). There are **no buttons and no hints** — a human is stuck, an LLM isn't.
+**"I am not a human."** Click it and a challenge appears: a generated town chronicle plus 15
+multi-hop questions ("Who is the mentor of the person Rozuz owes money to?"), due in 90 seconds.
+There are **no buttons and no hints**.
 
 ```bash
 cd demo
@@ -125,7 +129,7 @@ It's two pieces — a `<script>` + `<div>` on the page, and one line of Express 
 
 ```js
 app.use('/cartcha', createCartchaRouter({ mode: 'demo' }));
-// modes: 'demo' (built-in battery) · 'self-hosted' (your LLM) · 'hosted' (managed API, soon)
+// modes: 'demo' (template worlds) · 'self-hosted' (your LLM renders worlds) · 'hosted' (managed API, soon)
 ```
 
 Full copy-paste guide + all three run modes: **[`INTEGRATION.md`](INTEGRATION.md)**.
@@ -143,9 +147,19 @@ and see what actually holds up.
 - 🧲 **LLMs share a hidden "prior."** Ask different models — Claude, GPT, big, small — to judge something with
   *no right answer* ("which nonsense word is *mintier*?", "is the letter **M** red or blue?") and they
   **converge on the same answer**, across vendors and sizes.
-- 🙅 **Humans don't share it.** On those same arbitrary, anchorless questions, a human is just guessing.
+- 🙅 **Humans *might* not share it.** Early single-tester results looked promising, but the psycholinguistics
+  literature says humans have real sound-symbolic intuitions about nonsense words. The "human = random guess"
+  assumption is **retired** until a real human panel says otherwise.
 - 📐 **The discriminator law:** *Discrimination = convergence − human grounding.* The magic only works on
   questions a human has **no cultural anchor** for — that's the gap CARTCHA exploits.
+- 🧨 **Scripts can fake the prior (Exp 17, Dec 2026).** `sort by word length` passed the original battery
+  (τ +0.72, more than the weakest real LLM). Length-matched tokens plus a mint-time **adversary gate** stop
+  that, but a tiny regression trained on harvested answers still imitates the panel (τ +0.56 vs LLM +0.59).
+- 🔇 **"Neuralese" is a dead end for text clients (Exp 18).** Asked to compress a world into human-unreadable
+  shorthand, Claude Opus refused (it keeps agent channels monitorable) and GPT produced legible notation.
+- 🏘️ **The new default: generated worlds (Exp 19).** 7 models from 5 vendors scored **15/15** on multi-hop
+  questions over LLM-written prose in 10–26 s; a hand-written relation-extraction script scored **1/15**.
+  Answers are re-derived from a secret seed, so nothing is stored.
 - 💀 **Dead ends matter too.** Smuggling a hidden secret through LLM outputs? Failed 4 times. Knowing what
   *doesn't* work is half the science.
 
@@ -167,13 +181,17 @@ This isn't solved yet — and we're honest about it. The big ones still breathin
 - **🔥 Cross-stack determinism.** Does model agreement survive different hardware, inference engines, and quantization?
 - **🔥 The flatness problem.** Today's design needs *many* small questions. The dream is **one** question that's
   high-entropy, LLM-only, and verifiable with a single hash compare. Still hunting for it.
+- **🔥 The imitation dragon.** The nonsense-ranking prior is a low-dimensional function of letters, so a cheap
+  non-LLM learner can fit it from harvested answers. Keys also go stale as models update.
 
 ---
 
 ## 📌 Status
 
-> 🚧 **Early research.** The core mechanism works in miniature — LLMs pass, humans fail — but the elegant,
-> single-question "prime-factorization" version is still on the drawing board. Onward. 💅
+> 🚧 **Early research.** The default challenge is now a generated world with a deadline (Exp 19): every
+> tested LLM passes, a hand-written parser fails, and nothing is stored. Still open: a real human timing
+> study, attacks on LLM-rendered prose, tier-2 calibration for a minimum-model floor, and the human-relay
+> dragon, which no text-only scheme can solve. Onward. 💅
 
 ---
 

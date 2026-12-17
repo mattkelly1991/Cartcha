@@ -1,0 +1,634 @@
+{
+ "seed": "exp19-pilot",
+ "people": [
+  "Feduf",
+  "Lomam",
+  "Kasad",
+  "Logul",
+  "Panin",
+  "Beves",
+  "Vutaf",
+  "Biken",
+  "Rigiv",
+  "Duzog",
+  "Gavab",
+  "Vonap",
+  "Damad",
+  "Fereg",
+  "Kaduz",
+  "Tevik",
+  "Rozuz",
+  "Paman",
+  "Bofug",
+  "Rukon",
+  "Safev",
+  "Vofes",
+  "Tevaf",
+  "Saveg",
+  "Bikep",
+  "Tenat",
+  "Nizaz",
+  "Rivat",
+  "Memok",
+  "Renav"
+ ],
+ "facts": [
+  {
+   "type": "attr",
+   "who": "Feduf",
+   "guild": "Ember",
+   "city": "Oru",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Lomam",
+   "guild": "Ember",
+   "city": "Drun",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Kasad",
+   "guild": "Thorn",
+   "city": "Vask",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Logul",
+   "guild": "Tide",
+   "city": "Pell",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Panin",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "brewer"
+  },
+  {
+   "type": "attr",
+   "who": "Beves",
+   "guild": "Ember",
+   "city": "Vask",
+   "trade": "baker"
+  },
+  {
+   "type": "attr",
+   "who": "Vutaf",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "brewer"
+  },
+  {
+   "type": "attr",
+   "who": "Biken",
+   "guild": "Tide",
+   "city": "Oru",
+   "trade": "baker"
+  },
+  {
+   "type": "attr",
+   "who": "Rigiv",
+   "guild": "Tide",
+   "city": "Drun",
+   "trade": "brewer"
+  },
+  {
+   "type": "attr",
+   "who": "Duzog",
+   "guild": "Thorn",
+   "city": "Oru",
+   "trade": "smith"
+  },
+  {
+   "type": "attr",
+   "who": "Gavab",
+   "guild": "Thorn",
+   "city": "Pell",
+   "trade": "baker"
+  },
+  {
+   "type": "attr",
+   "who": "Vonap",
+   "guild": "Thorn",
+   "city": "Vask",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Damad",
+   "guild": "Tide",
+   "city": "Pell",
+   "trade": "smith"
+  },
+  {
+   "type": "attr",
+   "who": "Fereg",
+   "guild": "Tide",
+   "city": "Pell",
+   "trade": "smith"
+  },
+  {
+   "type": "attr",
+   "who": "Kaduz",
+   "guild": "Ember",
+   "city": "Drun",
+   "trade": "smith"
+  },
+  {
+   "type": "attr",
+   "who": "Tevik",
+   "guild": "Tide",
+   "city": "Oru",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Rozuz",
+   "guild": "Tide",
+   "city": "Oru",
+   "trade": "smith"
+  },
+  {
+   "type": "attr",
+   "who": "Paman",
+   "guild": "Thorn",
+   "city": "Vask",
+   "trade": "baker"
+  },
+  {
+   "type": "attr",
+   "who": "Bofug",
+   "guild": "Thorn",
+   "city": "Vask",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Rukon",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "baker"
+  },
+  {
+   "type": "attr",
+   "who": "Safev",
+   "guild": "Thorn",
+   "city": "Vask",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Vofes",
+   "guild": "Ember",
+   "city": "Drun",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Tevaf",
+   "guild": "Ember",
+   "city": "Oru",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Saveg",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Bikep",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Tenat",
+   "guild": "Thorn",
+   "city": "Pell",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Nizaz",
+   "guild": "Tide",
+   "city": "Vask",
+   "trade": "tanner"
+  },
+  {
+   "type": "attr",
+   "who": "Rivat",
+   "guild": "Thorn",
+   "city": "Oru",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Memok",
+   "guild": "Ember",
+   "city": "Pell",
+   "trade": "scribe"
+  },
+  {
+   "type": "attr",
+   "who": "Renav",
+   "guild": "Tide",
+   "city": "Oru",
+   "trade": "baker"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Paman",
+   "mentee": "Kaduz"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Paman",
+   "mentee": "Tevik"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Kaduz",
+   "mentee": "Logul"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Tevik",
+   "mentee": "Bofug"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Logul",
+   "mentee": "Vonap"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vonap",
+   "mentee": "Rukon"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Bofug",
+   "mentee": "Fereg"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Fereg",
+   "mentee": "Safev"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vonap",
+   "mentee": "Kasad"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Rukon",
+   "mentee": "Saveg"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Saveg",
+   "mentee": "Damad"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Kasad",
+   "mentee": "Bikep"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Saveg",
+   "mentee": "Rozuz"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Rozuz",
+   "mentee": "Gavab"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Bikep",
+   "mentee": "Vutaf"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vutaf",
+   "mentee": "Vofes"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vofes",
+   "mentee": "Panin"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vutaf",
+   "mentee": "Memok"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vutaf",
+   "mentee": "Duzog"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Vofes",
+   "mentee": "Biken"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Panin",
+   "mentee": "Beves"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Biken",
+   "mentee": "Renav"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Biken",
+   "mentee": "Tenat"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Renav",
+   "mentee": "Nizaz"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Nizaz",
+   "mentee": "Feduf"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Nizaz",
+   "mentee": "Rigiv"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Feduf",
+   "mentee": "Rivat"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Nizaz",
+   "mentee": "Tevaf"
+  },
+  {
+   "type": "mentor",
+   "mentor": "Tevaf",
+   "mentee": "Lomam"
+  },
+  {
+   "type": "debt",
+   "debtor": "Feduf",
+   "creditor": "Bofug"
+  },
+  {
+   "type": "debt",
+   "debtor": "Lomam",
+   "creditor": "Memok"
+  },
+  {
+   "type": "debt",
+   "debtor": "Kasad",
+   "creditor": "Duzog"
+  },
+  {
+   "type": "debt",
+   "debtor": "Logul",
+   "creditor": "Vutaf"
+  },
+  {
+   "type": "debt",
+   "debtor": "Panin",
+   "creditor": "Bikep"
+  },
+  {
+   "type": "debt",
+   "debtor": "Beves",
+   "creditor": "Bofug"
+  },
+  {
+   "type": "debt",
+   "debtor": "Vutaf",
+   "creditor": "Safev"
+  },
+  {
+   "type": "debt",
+   "debtor": "Biken",
+   "creditor": "Vutaf"
+  },
+  {
+   "type": "debt",
+   "debtor": "Rigiv",
+   "creditor": "Duzog"
+  },
+  {
+   "type": "debt",
+   "debtor": "Duzog",
+   "creditor": "Gavab"
+  },
+  {
+   "type": "debt",
+   "debtor": "Gavab",
+   "creditor": "Tevik"
+  },
+  {
+   "type": "debt",
+   "debtor": "Vonap",
+   "creditor": "Rukon"
+  },
+  {
+   "type": "debt",
+   "debtor": "Damad",
+   "creditor": "Duzog"
+  },
+  {
+   "type": "debt",
+   "debtor": "Fereg",
+   "creditor": "Duzog"
+  },
+  {
+   "type": "debt",
+   "debtor": "Kaduz",
+   "creditor": "Damad"
+  },
+  {
+   "type": "debt",
+   "debtor": "Tevik",
+   "creditor": "Bikep"
+  },
+  {
+   "type": "debt",
+   "debtor": "Rozuz",
+   "creditor": "Saveg"
+  },
+  {
+   "type": "debt",
+   "debtor": "Paman",
+   "creditor": "Rigiv"
+  },
+  {
+   "type": "debt",
+   "debtor": "Bofug",
+   "creditor": "Kasad"
+  },
+  {
+   "type": "debt",
+   "debtor": "Rukon",
+   "creditor": "Biken"
+  },
+  {
+   "type": "debt",
+   "debtor": "Safev",
+   "creditor": "Rigiv"
+  },
+  {
+   "type": "debt",
+   "debtor": "Vofes",
+   "creditor": "Fereg"
+  },
+  {
+   "type": "debt",
+   "debtor": "Tevaf",
+   "creditor": "Nizaz"
+  },
+  {
+   "type": "debt",
+   "debtor": "Saveg",
+   "creditor": "Biken"
+  },
+  {
+   "type": "debt",
+   "debtor": "Bikep",
+   "creditor": "Panin"
+  },
+  {
+   "type": "debt",
+   "debtor": "Tenat",
+   "creditor": "Vutaf"
+  },
+  {
+   "type": "debt",
+   "debtor": "Nizaz",
+   "creditor": "Tevaf"
+  },
+  {
+   "type": "debt",
+   "debtor": "Rivat",
+   "creditor": "Rigiv"
+  },
+  {
+   "type": "debt",
+   "debtor": "Memok",
+   "creditor": "Nizaz"
+  },
+  {
+   "type": "debt",
+   "debtor": "Renav",
+   "creditor": "Tevaf"
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "kind": "mentor_trade",
+   "q": "What is the trade of Fereg's mentor?",
+   "answer": "scribe"
+  },
+  {
+   "id": "q2",
+   "kind": "mentor_debt_city",
+   "q": "In which city does the person that Duzog's mentor owes money to live?",
+   "answer": "Vask"
+  },
+  {
+   "id": "q3",
+   "kind": "debt_mentor",
+   "q": "Who is the mentor of the person Rozuz owes money to?",
+   "answer": "Rukon"
+  },
+  {
+   "id": "q4",
+   "kind": "mentor_trade",
+   "q": "What is the trade of Duzog's mentor?",
+   "answer": "brewer"
+  },
+  {
+   "id": "q5",
+   "kind": "mentor_debt_city",
+   "q": "In which city does the person that Rivat's mentor owes money to live?",
+   "answer": "Vask"
+  },
+  {
+   "id": "q6",
+   "kind": "mentor2",
+   "q": "Who is the mentor of Nizaz's mentor?",
+   "answer": "Biken"
+  },
+  {
+   "id": "q7",
+   "kind": "mentor_debt_city",
+   "q": "In which city does the person that Nizaz's mentor owes money to live?",
+   "answer": "Oru"
+  },
+  {
+   "id": "q8",
+   "kind": "mentor2",
+   "q": "Who is the mentor of Safev's mentor?",
+   "answer": "Bofug"
+  },
+  {
+   "id": "q9",
+   "kind": "mentor2",
+   "q": "Who is the mentor of Gavab's mentor?",
+   "answer": "Saveg"
+  },
+  {
+   "id": "q10",
+   "kind": "mentor_trade",
+   "q": "What is the trade of Rozuz's mentor?",
+   "answer": "scribe"
+  },
+  {
+   "id": "q11",
+   "kind": "debt_mentor",
+   "q": "Who is the mentor of the person Safev owes money to?",
+   "answer": "Nizaz"
+  },
+  {
+   "id": "q12",
+   "kind": "debt_mentor",
+   "q": "Who is the mentor of the person Rivat owes money to?",
+   "answer": "Nizaz"
+  },
+  {
+   "id": "q13",
+   "kind": "mentee_samecity",
+   "q": "Which of Rukon's apprentices lives in the same city as Rukon?",
+   "answer": "Saveg"
+  },
+  {
+   "id": "q14",
+   "kind": "creditor_otherguild",
+   "q": "Who owes money to Damad but belongs to a different guild than Damad?",
+   "answer": "Kaduz"
+  },
+  {
+   "id": "q15",
+   "kind": "creditor_otherguild",
+   "q": "Who owes money to Tevik but belongs to a different guild than Tevik?",
+   "answer": "Gavab"
+  }
+ ]
+}

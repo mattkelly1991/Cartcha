@@ -9,16 +9,14 @@
 (function () {
   'use strict';
 
-  // Golden keys (canonical = LEAST -> MOST of the property), from Exp 16a/16b.
+  // Demo keys (canonical = LEAST -> MOST of the property), from Exp 17b/17c — keep in sync
+  // with demo/cartcha/battery.json.
   const BATTERY = [
-    { id: 'ancient',   prop: 'ancient',   canonical: ['kra', 'snou', 'zziss', 'cloox', 'thrae', 'thraunk'] },
-    { id: 'spicy',     prop: 'spicy',     canonical: ['pla', 'twou', 'flong', 'queemb', 'snaenk', 'fnooff'] },
-    { id: 'magic',     prop: 'magical',   canonical: ['trut', 'braux', 'ykoang', 'wuxamb', 'wuxoop', 'throoss'] },
-    { id: 'stupid',    prop: 'stupid',    canonical: ['oui', 'dret', 'vrau', 'glyaz', 'floald', 'glaush'] },
-    { id: 'dangerous', prop: 'dangerous', canonical: ['ouou', 'blot', 'swirt', 'quoumb', 'zzeez', 'wuxoup'] },
-    { id: 'heavy',     prop: 'heavy',     canonical: ['gvu', 'gvoz', 'quaust', 'drank', 'fnoust', 'drouss'] },
-    { id: 'loud',      prop: 'loud',      canonical: ['ouip', 'blat', 'bryald', 'clank', 'kronk', 'zzauld'] },
-    { id: 'royal',     prop: 'royal',     canonical: ['clip', 'spild', 'quuff', 'shooz', 'krauff', 'kraumb'] },
+    { id: 'ancient', prop: 'ancient', canonical: ['nenuv', 'mavub', 'vodiz', 'nulom', 'rovir', 'morot'] },
+    { id: 'royal',     prop: 'royal',   canonical: ['gibip', 'bisot', 'mibad', 'gezug', 'femas', 'rarav'] },
+    { id: 'loud',      prop: 'loud',    canonical: ['tifet', 'sipug', 'gisos', 'kavip', 'kotep', 'malop'] },
+    { id: 'sharp',     prop: 'sharp',   canonical: ['kanub', 'bukoz', 'felim', 'fabat', 'fazuk', 'zital'] },
+    { id: 'sour',      prop: 'sour',    canonical: ['refal', 'dudun', 'tevop', 'pinit', 'gufok', 'tusiz'] },
   ];
   const CONFIG = { itemsPerChallenge: 6, threshold: 0.4 };
 

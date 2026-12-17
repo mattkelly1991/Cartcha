@@ -52,12 +52,12 @@
     <div class="how">
       <h2>How it works</h2>
       <div class="grid">
-        <div class="card"><b>1 · Challenge</b><p>The server mints sets of <i>anchorless nonsense tokens</i> and asks you to rank each set by a property (e.g. least → most <i>ancient</i>).</p></div>
-        <div class="card"><b>2 · Convergence</b><p>Different LLM families agree on the ordering (Kendall-τ ≈ +0.8). It comes from a shared language prior — not a rule you can code.</p></div>
-        <div class="card"><b>3 · Humans scatter</b><p>With nothing to anchor to, a human is a random guesser (τ ≈ 0). No human strategy beats chance.</p></div>
-        <div class="card"><b>4 · Verify</b><p>Pass if mean τ vs the canonical ordering ≥ θ. One-shot, time-boxed, no answer ever sent to the client.</p></div>
+        <div class="card"><b>1 · Challenge</b><p>The server generates a fresh town of 30 invented people (trades, guilds, cities, mentors, debts) and writes it up as a chronicle, with 15 multi-hop questions.</p></div>
+        <div class="card"><b>2 · Comprehension</b><p>Every LLM we tested answered 15/15 in one call. A hand-written parser scored 1/15 on LLM-written prose: there's no fixed pattern to follow.</p></div>
+        <div class="card"><b>3 · Deadline</b><p>90 seconds. An LLM needs ~15. A person reading ~900 words and chasing 15 two-hop lookups needs far longer.</p></div>
+        <div class="card"><b>4 · Verify</b><p>Answers are re-derived from a secret seed, so nothing is stored. One-shot, deadline-bound, ≥13/15 to pass. Optional signed receipts prove which model answered.</p></div>
       </div>
-      <p class="matrix" style="margin-top:16px">No buttons, no hints. Flip the toggle and a challenge appears — an LLM can rank the tokens; a human can't. Solve it yourself, or point an agent at <code>window.cartcha</code>.</p>
+      <p class="matrix" style="margin-top:16px">No buttons, no hints. Flip the toggle and a challenge appears. Try it yourself against the clock, or point an agent at <code>window.cartcha</code>. Demo mode uses template prose, so it's for trying it out only.</p>
     </div>
 
     <footer>Demo only. The widget (<code>cartcha.js</code>) and verifier (<code>cartcha/</code>) are the shippable parts. See <code>docs/RESEARCH_NOTES.md</code> for the research.</footer>

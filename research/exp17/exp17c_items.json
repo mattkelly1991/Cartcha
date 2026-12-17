@@ -1,0 +1,482 @@
+[
+ {
+  "id": "roy2",
+  "prop": "royal",
+  "tokens": [
+   "dorep",
+   "vivis",
+   "sunoz",
+   "nurog",
+   "kifik",
+   "darug"
+  ]
+ },
+ {
+  "id": "sou1",
+  "prop": "sour",
+  "tokens": [
+   "belim",
+   "mubur",
+   "vezas",
+   "sogur",
+   "doruz",
+   "lemez"
+  ]
+ },
+ {
+  "id": "sou5",
+  "prop": "sour",
+  "tokens": [
+   "ketez",
+   "bulis",
+   "dopos",
+   "piban",
+   "nenus",
+   "nagut"
+  ]
+ },
+ {
+  "id": "dan2",
+  "prop": "dangerous",
+  "tokens": [
+   "femuz",
+   "gokul",
+   "pogiz",
+   "rikug",
+   "megud",
+   "fogog"
+  ]
+ },
+ {
+  "id": "anc1",
+  "prop": "ancient",
+  "tokens": [
+   "pudaz",
+   "netez",
+   "mobup",
+   "fibem",
+   "semel",
+   "piror"
+  ]
+ },
+ {
+  "id": "anc3",
+  "prop": "ancient",
+  "tokens": [
+   "vodiz",
+   "nulom",
+   "morot",
+   "nenuv",
+   "mavub",
+   "rovir"
+  ]
+ },
+ {
+  "id": "dan4",
+  "prop": "dangerous",
+  "tokens": [
+   "bagom",
+   "ponif",
+   "vurin",
+   "varug",
+   "satut",
+   "tirik"
+  ]
+ },
+ {
+  "id": "anc5",
+  "prop": "ancient",
+  "tokens": [
+   "gigiz",
+   "rolop",
+   "bediz",
+   "bomul",
+   "nepes",
+   "vivop"
+  ]
+ },
+ {
+  "id": "anc6",
+  "prop": "ancient",
+  "tokens": [
+   "vapan",
+   "zenap",
+   "mezir",
+   "ledum",
+   "ripet",
+   "tibim"
+  ]
+ },
+ {
+  "id": "lou5",
+  "prop": "loud",
+  "tokens": [
+   "piput",
+   "vataz",
+   "sedut",
+   "veret",
+   "luvev",
+   "merus"
+  ]
+ },
+ {
+  "id": "sou2",
+  "prop": "sour",
+  "tokens": [
+   "tusiz",
+   "gufok",
+   "tevop",
+   "refal",
+   "pinit",
+   "dudun"
+  ]
+ },
+ {
+  "id": "lou7",
+  "prop": "loud",
+  "tokens": [
+   "zozov",
+   "resim",
+   "donon",
+   "vutes",
+   "sovev",
+   "sonam"
+  ]
+ },
+ {
+  "id": "dan7",
+  "prop": "dangerous",
+  "tokens": [
+   "dosib",
+   "megop",
+   "dorup",
+   "kemil",
+   "zalig",
+   "dunan"
+  ]
+ },
+ {
+  "id": "roy5",
+  "prop": "royal",
+  "tokens": [
+   "nipif",
+   "toteb",
+   "gabeb",
+   "favim",
+   "kezib",
+   "keluz"
+  ]
+ },
+ {
+  "id": "dan0",
+  "prop": "dangerous",
+  "tokens": [
+   "zirab",
+   "mesis",
+   "nadot",
+   "surov",
+   "vamog",
+   "valep"
+  ]
+ },
+ {
+  "id": "lou0",
+  "prop": "loud",
+  "tokens": [
+   "vafuf",
+   "tulid",
+   "tabip",
+   "dibop",
+   "sobaf",
+   "nikid"
+  ]
+ },
+ {
+  "id": "sou3",
+  "prop": "sour",
+  "tokens": [
+   "busol",
+   "fimam",
+   "liput",
+   "tadem",
+   "zuzad",
+   "samek"
+  ]
+ },
+ {
+  "id": "dan1",
+  "prop": "dangerous",
+  "tokens": [
+   "lefaz",
+   "seduf",
+   "rebar",
+   "revip",
+   "ludas",
+   "depas"
+  ]
+ },
+ {
+  "id": "lou2",
+  "prop": "loud",
+  "tokens": [
+   "sisoz",
+   "nazor",
+   "reteg",
+   "bubaz",
+   "tosuv",
+   "poseg"
+  ]
+ },
+ {
+  "id": "roy7",
+  "prop": "royal",
+  "tokens": [
+   "nezen",
+   "kakef",
+   "zakus",
+   "sikas",
+   "kamol",
+   "pefam"
+  ]
+ },
+ {
+  "id": "roy0",
+  "prop": "royal",
+  "tokens": [
+   "lofil",
+   "kamir",
+   "tabap",
+   "sipes",
+   "remil",
+   "tifez"
+  ]
+ },
+ {
+  "id": "roy1",
+  "prop": "royal",
+  "tokens": [
+   "rapen",
+   "pudok",
+   "tozin",
+   "vuboz",
+   "tovop",
+   "guzuf"
+  ]
+ },
+ {
+  "id": "dan5",
+  "prop": "dangerous",
+  "tokens": [
+   "gamel",
+   "nalit",
+   "sikib",
+   "nomed",
+   "vuriz",
+   "kerik"
+  ]
+ },
+ {
+  "id": "sou7",
+  "prop": "sour",
+  "tokens": [
+   "debeg",
+   "nuzov",
+   "vezef",
+   "genag",
+   "kizib",
+   "tikap"
+  ]
+ },
+ {
+  "id": "lou6",
+  "prop": "loud",
+  "tokens": [
+   "perup",
+   "lugod",
+   "givam",
+   "tivif",
+   "vepus",
+   "kogut"
+  ]
+ },
+ {
+  "id": "anc4",
+  "prop": "ancient",
+  "tokens": [
+   "ninav",
+   "pazod",
+   "vasup",
+   "muzur",
+   "zisum",
+   "batak"
+  ]
+ },
+ {
+  "id": "anc0",
+  "prop": "ancient",
+  "tokens": [
+   "vavin",
+   "refil",
+   "fobap",
+   "mesod",
+   "kinan",
+   "ferut"
+  ]
+ },
+ {
+  "id": "lou3",
+  "prop": "loud",
+  "tokens": [
+   "sisud",
+   "toluv",
+   "pebaf",
+   "dedoz",
+   "fukuv",
+   "tagel"
+  ]
+ },
+ {
+  "id": "sou4",
+  "prop": "sour",
+  "tokens": [
+   "gavig",
+   "raguf",
+   "mafub",
+   "zenaf",
+   "zuvit",
+   "zunud"
+  ]
+ },
+ {
+  "id": "dan3",
+  "prop": "dangerous",
+  "tokens": [
+   "nubil",
+   "kugag",
+   "barum",
+   "getab",
+   "repiz",
+   "zuros"
+  ]
+ },
+ {
+  "id": "roy4",
+  "prop": "royal",
+  "tokens": [
+   "femas",
+   "bisot",
+   "mibad",
+   "gibip",
+   "gezug",
+   "rarav"
+  ]
+ },
+ {
+  "id": "roy6",
+  "prop": "royal",
+  "tokens": [
+   "rerub",
+   "gizat",
+   "zibak",
+   "toros",
+   "tanag",
+   "vuzor"
+  ]
+ },
+ {
+  "id": "roy3",
+  "prop": "royal",
+  "tokens": [
+   "zibub",
+   "tozoz",
+   "gezuv",
+   "sinup",
+   "bunem",
+   "tifof"
+  ]
+ },
+ {
+  "id": "lou4",
+  "prop": "loud",
+  "tokens": [
+   "pikes",
+   "toguk",
+   "rinid",
+   "nitek",
+   "nuzis",
+   "febed"
+  ]
+ },
+ {
+  "id": "sou6",
+  "prop": "sour",
+  "tokens": [
+   "zekal",
+   "denek",
+   "togeg",
+   "voriv",
+   "samep",
+   "milud"
+  ]
+ },
+ {
+  "id": "anc2",
+  "prop": "ancient",
+  "tokens": [
+   "nirid",
+   "ratat",
+   "robor",
+   "bepon",
+   "gusek",
+   "nefak"
+  ]
+ },
+ {
+  "id": "anc7",
+  "prop": "ancient",
+  "tokens": [
+   "lezop",
+   "marev",
+   "legus",
+   "dilis",
+   "tikom",
+   "rakos"
+  ]
+ },
+ {
+  "id": "lou1",
+  "prop": "loud",
+  "tokens": [
+   "razot",
+   "gamev",
+   "benom",
+   "tufun",
+   "nalik",
+   "vonog"
+  ]
+ },
+ {
+  "id": "dan6",
+  "prop": "dangerous",
+  "tokens": [
+   "vodap",
+   "zepul",
+   "gonol",
+   "befim",
+   "kitez",
+   "tituk"
+  ]
+ },
+ {
+  "id": "sou0",
+  "prop": "sour",
+  "tokens": [
+   "ralos",
+   "vonus",
+   "naras",
+   "nepad",
+   "pugad",
+   "satuz"
+  ]
+ }
+]

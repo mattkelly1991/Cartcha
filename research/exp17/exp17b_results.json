@@ -1,0 +1,568 @@
+{
+ "rows": [
+  {
+   "id": "m_fast",
+   "prop": "fast",
+   "kind": "matched",
+   "n": 12,
+   "cross": 0.4800000000000001,
+   "within": 0.8222222222222223,
+   "loo_mean": 0.5777777777777778,
+   "loo_min": 0.3333333333333333
+  },
+  {
+   "id": "m_stupid",
+   "prop": "stupid",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.48571428571428577,
+   "within": 0.7904761904761904,
+   "loo_mean": 0.5904761904761904,
+   "loo_min": 0.2
+  },
+  {
+   "id": "m_round",
+   "prop": "round",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.5206349206349207,
+   "within": 0.8285714285714286,
+   "loo_mean": 0.6285714285714284,
+   "loo_min": 0.2
+  },
+  {
+   "id": "m_tiny",
+   "prop": "tiny",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.6126984126984129,
+   "within": 0.7714285714285715,
+   "loo_mean": 0.6952380952380953,
+   "loo_min": 0.3333333333333333
+  },
+  {
+   "id": "m_sour",
+   "prop": "sour",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.6031746031746033,
+   "within": 0.7714285714285715,
+   "loo_mean": 0.7714285714285715,
+   "loo_min": 0.3333333333333333
+  },
+  {
+   "id": "m_dangerous",
+   "prop": "dangerous",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.5174603174603175,
+   "within": 0.7714285714285715,
+   "loo_mean": 0.6380952380952379,
+   "loo_min": 0.06666666666666667
+  },
+  {
+   "id": "m_wet",
+   "prop": "wet",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.580952380952381,
+   "within": 0.8095238095238094,
+   "loo_mean": 0.619047619047619,
+   "loo_min": 0.4666666666666667
+  },
+  {
+   "id": "m_expensive",
+   "prop": "expensive",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.3904761904761904,
+   "within": 0.7714285714285715,
+   "loo_mean": 0.5238095238095238,
+   "loo_min": -0.2
+  },
+  {
+   "id": "m_royal",
+   "prop": "royal",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.6126984126984127,
+   "within": 0.8666666666666668,
+   "loo_mean": 0.780952380952381,
+   "loo_min": 0.06666666666666667
+  },
+  {
+   "id": "m_loud",
+   "prop": "loud",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.5174603174603176,
+   "within": 0.6761904761904762,
+   "loo_mean": 0.6476190476190476,
+   "loo_min": 0.2
+  },
+  {
+   "id": "m_cold",
+   "prop": "cold",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.5460317460317461,
+   "within": 0.7333333333333333,
+   "loo_mean": 0.6571428571428571,
+   "loo_min": -0.06666666666666667
+  },
+  {
+   "id": "m_sleepy",
+   "prop": "sleepy",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.4,
+   "within": 0.8095238095238094,
+   "loo_mean": 0.5619047619047619,
+   "loo_min": 0.06666666666666667
+  },
+  {
+   "id": "m_ancient",
+   "prop": "ancient",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.7523809523809524,
+   "within": 0.9619047619047619,
+   "loo_mean": 0.8666666666666668,
+   "loo_min": 0.4666666666666667
+  },
+  {
+   "id": "m_magical",
+   "prop": "magical",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.5523809523809524,
+   "within": 0.8666666666666666,
+   "loo_mean": 0.47619047619047616,
+   "loo_min": 0.06666666666666667
+  },
+  {
+   "id": "m_evil",
+   "prop": "evil",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.3746031746031747,
+   "within": 0.8666666666666666,
+   "loo_mean": 0.34285714285714286,
+   "loo_min": 0.2
+  },
+  {
+   "id": "m_heavy",
+   "prop": "heavy",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.4761904761904763,
+   "within": 0.7333333333333335,
+   "loo_mean": 0.5619047619047619,
+   "loo_min": -0.2
+  },
+  {
+   "id": "c_spicy",
+   "prop": "spicy",
+   "kind": "control",
+   "n": 14,
+   "cross": 0.1714285714285714,
+   "within": 0.7523809523809524,
+   "loo_mean": 0.3238095238095239,
+   "loo_min": -0.06666666666666667
+  },
+  {
+   "id": "m_slippery",
+   "prop": "slippery",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.3714285714285715,
+   "within": 0.8666666666666666,
+   "loo_mean": 0.4952380952380952,
+   "loo_min": -0.3333333333333333
+  },
+  {
+   "id": "c_stupid",
+   "prop": "stupid",
+   "kind": "control",
+   "n": 14,
+   "cross": 0.21587301587301586,
+   "within": 0.8095238095238095,
+   "loo_mean": 0.3714285714285714,
+   "loo_min": -0.2
+  },
+  {
+   "id": "m_gentle",
+   "prop": "gentle",
+   "kind": "matched",
+   "n": 12,
+   "cross": 0.2,
+   "within": 0.688888888888889,
+   "loo_mean": 0.37777777777777777,
+   "loo_min": -0.3333333333333333
+  },
+  {
+   "id": "c_magic",
+   "prop": "magical",
+   "kind": "control",
+   "n": 14,
+   "cross": 0.6476190476190476,
+   "within": 0.8476190476190476,
+   "loo_mean": 0.7333333333333334,
+   "loo_min": 0.4666666666666667
+  },
+  {
+   "id": "m_sharp",
+   "prop": "sharp",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.4761904761904764,
+   "within": 0.8285714285714285,
+   "loo_mean": 0.6285714285714283,
+   "loo_min": 0.3333333333333333
+  },
+  {
+   "id": "c_ancient",
+   "prop": "ancient",
+   "kind": "control",
+   "n": 14,
+   "cross": 0.4476190476190477,
+   "within": 0.8666666666666666,
+   "loo_mean": 0.6095238095238094,
+   "loo_min": 0.2
+  },
+  {
+   "id": "m_spicy",
+   "prop": "spicy",
+   "kind": "matched",
+   "n": 14,
+   "cross": 0.6317460317460318,
+   "within": 0.8285714285714286,
+   "loo_mean": 0.5333333333333333,
+   "loo_min": 0.2
+  }
+ ],
+ "attack": {
+  "m_fast": {
+   "length": 0.7333333333333333,
+   "intensity": -0.2,
+   "learned": 0.7333333333333333
+  },
+  "m_stupid": {
+   "length": 0.2,
+   "intensity": 0.7333333333333333,
+   "learned": 0.3333333333333333,
+   "bat_xfer": -0.06666666666666667
+  },
+  "m_round": {
+   "length": 0.06666666666666667,
+   "intensity": 0.6,
+   "learned": 0.4666666666666667
+  },
+  "m_tiny": {
+   "length": 0.7333333333333333,
+   "intensity": 0.6,
+   "learned": -0.3333333333333333
+  },
+  "m_sour": {
+   "length": -0.06666666666666667,
+   "intensity": -0.7333333333333333,
+   "learned": 0.2
+  },
+  "m_dangerous": {
+   "length": -0.06666666666666667,
+   "intensity": 0.3333333333333333,
+   "learned": 0.3333333333333333,
+   "bat_xfer": 0.4666666666666667
+  },
+  "m_wet": {
+   "length": 0.8666666666666667,
+   "intensity": 0.7333333333333333,
+   "learned": 0.4666666666666667
+  },
+  "m_expensive": {
+   "length": 0.3333333333333333,
+   "intensity": -0.2,
+   "learned": 0.6
+  },
+  "m_royal": {
+   "length": 0.8666666666666667,
+   "intensity": -0.4666666666666667,
+   "learned": 0.4666666666666667,
+   "bat_xfer": -0.2
+  },
+  "m_loud": {
+   "length": -0.2,
+   "intensity": 0.06666666666666667,
+   "learned": 0.3333333333333333,
+   "bat_xfer": 0.3333333333333333
+  },
+  "m_cold": {
+   "length": 0.6,
+   "intensity": -0.4666666666666667,
+   "learned": -0.2
+  },
+  "m_sleepy": {
+   "length": 0.3333333333333333,
+   "intensity": -0.06666666666666667,
+   "learned": 0.7333333333333333
+  },
+  "m_ancient": {
+   "length": 0.8666666666666667,
+   "intensity": 0.2,
+   "learned": 0.4666666666666667,
+   "bat_xfer": -0.06666666666666667
+  },
+  "m_magical": {
+   "length": 0.3333333333333333,
+   "intensity": -0.2,
+   "learned": 0.6,
+   "bat_xfer": 0.2
+  },
+  "m_evil": {
+   "length": 0.6,
+   "intensity": -0.06666666666666667,
+   "learned": -0.4666666666666667
+  },
+  "m_heavy": {
+   "length": 0.2,
+   "intensity": 0.6,
+   "learned": -0.3333333333333333,
+   "bat_xfer": -0.6
+  },
+  "c_spicy": {
+   "length": 0.6,
+   "intensity": 0.4666666666666667,
+   "learned": 0.6
+  },
+  "m_slippery": {
+   "length": -0.3333333333333333,
+   "intensity": -0.2,
+   "learned": -0.06666666666666667
+  },
+  "c_stupid": {
+   "length": 0.7333333333333333,
+   "intensity": 0.8666666666666667,
+   "learned": 0.4666666666666667
+  },
+  "m_gentle": {
+   "length": 0.06666666666666667,
+   "intensity": 0.6,
+   "learned": -0.06666666666666667
+  },
+  "c_magic": {
+   "length": 0.4666666666666667,
+   "intensity": 0.2,
+   "learned": 0.2
+  },
+  "m_sharp": {
+   "length": 0.2,
+   "intensity": -0.06666666666666667,
+   "learned": 0.6
+  },
+  "c_ancient": {
+   "length": 0.7333333333333333,
+   "intensity": 0.3333333333333333,
+   "learned": 0.2
+  },
+  "m_spicy": {
+   "length": 0.3333333333333333,
+   "intensity": 0.06666666666666667,
+   "learned": 0.2,
+   "bat_xfer": 0.4666666666666667
+  }
+ },
+ "canon": {
+  "m_fast": [
+   "bubiz",
+   "kurob",
+   "kesug",
+   "perut",
+   "zidur",
+   "sigez"
+  ],
+  "m_stupid": [
+   "ginel",
+   "vigun",
+   "deteb",
+   "mibus",
+   "vodif",
+   "guput"
+  ],
+  "m_round": [
+   "gitet",
+   "fivag",
+   "tuzeb",
+   "masiv",
+   "mizom",
+   "fonus"
+  ],
+  "m_tiny": [
+   "gokab",
+   "dovav",
+   "favov",
+   "lagel",
+   "misab",
+   "pipup"
+  ],
+  "m_sour": [
+   "vavud",
+   "gavus",
+   "zadog",
+   "gakog",
+   "kapag",
+   "sakek"
+  ],
+  "m_dangerous": [
+   "gopon",
+   "remod",
+   "ramer",
+   "dafus",
+   "ziven",
+   "daguz"
+  ],
+  "m_wet": [
+   "gitel",
+   "binak",
+   "sigam",
+   "tibup",
+   "tuvep",
+   "vevis"
+  ],
+  "m_expensive": [
+   "nadob",
+   "bomiz",
+   "timuv",
+   "fesig",
+   "movak",
+   "zevak"
+  ],
+  "m_royal": [
+   "dibab",
+   "dubod",
+   "kisof",
+   "munez",
+   "lefir",
+   "torol"
+  ],
+  "m_loud": [
+   "tifet",
+   "sipug",
+   "gisos",
+   "kavip",
+   "kotep",
+   "malop"
+  ],
+  "m_cold": [
+   "fabot",
+   "gitan",
+   "rovek",
+   "livif",
+   "nikos",
+   "nilis"
+  ],
+  "m_sleepy": [
+   "keres",
+   "kopet",
+   "rozir",
+   "ruveg",
+   "nivef",
+   "neveg"
+  ],
+  "m_ancient": [
+   "bopiv",
+   "dogup",
+   "ribus",
+   "rotib",
+   "sozof",
+   "sorof"
+  ],
+  "m_magical": [
+   "gurad",
+   "nonop",
+   "meset",
+   "vorek",
+   "femof",
+   "zifal"
+  ],
+  "m_evil": [
+   "basol",
+   "fobol",
+   "pavik",
+   "tunus",
+   "fagud",
+   "zinur"
+  ],
+  "m_heavy": [
+   "sutit",
+   "fetof",
+   "faruv",
+   "futup",
+   "kukuz",
+   "negog"
+  ],
+  "c_spicy": [
+   "twou",
+   "pla",
+   "queemb",
+   "flong",
+   "fnooff",
+   "snaenk"
+  ],
+  "m_slippery": [
+   "tadur",
+   "norut",
+   "nigod",
+   "bimez",
+   "lupig",
+   "pusot"
+  ],
+  "c_stupid": [
+   "vrau",
+   "oui",
+   "dret",
+   "glyaz",
+   "floald",
+   "glaush"
+  ],
+  "m_gentle": [
+   "gokuv",
+   "veroz",
+   "mikat",
+   "sufud",
+   "losan",
+   "pimap"
+  ],
+  "c_magic": [
+   "trut",
+   "braux",
+   "throoss",
+   "wuxamb",
+   "ykoang",
+   "wuxoop"
+  ],
+  "m_sharp": [
+   "kanub",
+   "bukoz",
+   "felim",
+   "fabat",
+   "fazuk",
+   "zital"
+  ],
+  "c_ancient": [
+   "snou",
+   "kra",
+   "cloox",
+   "zziss",
+   "thrae",
+   "thraunk"
+  ],
+  "m_spicy": [
+   "labub",
+   "nogut",
+   "daner",
+   "gutod",
+   "zuvob",
+   "zulef"
+  ]
+ }
+}

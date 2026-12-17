@@ -21,10 +21,18 @@
  * SCAFFOLD that filters by one model's run-to-run agreement. For production, fan `callModel`
  * out across several independent vendor endpoints and keep only keys that converge across
  * vendors AND scatter for humans (GATE-2). The interface below does not change.
+ *
+ * Every key must also pass the ADVERSARY GATE (see ../attacks.js): if a zero-knowledge
+ * script (sort by length, alphabetical, phonetic intensity) recovers the canonical ordering
+ * with |tau| >= CARTCHA_LLM_MAX_SCRIPT_TAU, the key is discarded. This blocks trivial scripts
+ * only. A learner trained on harvested answers can still imitate the panel (Exp 17c).
  */
 'use strict';
 
 const { kendallTau } = require('../core');
+const { maxScriptTau } = require('../attacks');
+const { normalizeAnswer } = require('../worlds');
+const { parseAnswers } = require('../receipts');
 
 function readEnv() {
   return {
@@ -35,6 +43,7 @@ function readEnv() {
     candidates: Number(process.env.CARTCHA_LLM_CANDIDATES || 24),
     targetKeys: Number(process.env.CARTCHA_LLM_KEYS || 12),
     minCohesion: Number(process.env.CARTCHA_LLM_MIN_COHESION || 0.6),
+    maxScriptTau: Number(process.env.CARTCHA_LLM_MAX_SCRIPT_TAU || 0.3),
     tokensPerItem: Number(process.env.CARTCHA_LLM_TOKENS || 6),
   };
 }
@@ -47,25 +56,23 @@ const PROPERTIES = [
   'slippery', 'holy', 'nervous', 'bitter', 'fast', 'elegant', 'cruel', 'gloomy',
 ];
 
-const ONSETS = ['', 'b', 'br', 'cl', 'dr', 'fl', 'fn', 'gr', 'kr', 'pl', 'sk', 'sn', 'sw', 'thr', 'tr', 'tw', 'vr', 'wux', 'yk', 'zz', 'qu', 'mox', 'gv', 'kt'];
-const NUCLEI = ['a', 'e', 'i', 'o', 'u', 'oo', 'ou', 'ae', 'ee', 'ya'];
-const CODAS = ['', 'b', 'k', 'mb', 'nk', 'rt', 'ss', 'ld', 'sh', 'z', 'ff', 'lk', 'ng', 'x'];
+// Length-matched CVCVC tokens. Variable-length tokens let `sort by length` pass (Exp 17a:
+// tau +0.72), so every token in an item shares one template and the length cue is gone.
+const CONSONANTS = 'bdfgklmnprstvz'.split('');
+const VOWELS = 'aeiou'.split('');
 
 function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
 function nonsenseToken() {
-  return pick(ONSETS) + pick(NUCLEI) + pick(CODAS) || 'mox';
+  return pick(CONSONANTS) + pick(VOWELS) + pick(CONSONANTS) + pick(VOWELS) + pick(CONSONANTS);
 }
 
 function uniqueTokens(n) {
   const set = new Set();
   let guard = 0;
-  while (set.size < n && guard++ < 500) {
-    const t = nonsenseToken();
-    if (t.length >= 2) set.add(t);
-  }
+  while (set.size < n && guard++ < 500) set.add(nonsenseToken());
   return [...set];
 }
 
@@ -148,7 +155,11 @@ async function mintOneKey(id, prop) {
   if (orderings.length < 2) return null;
   const cohesion = meanCohesion(orderings);
   if (cohesion < ENV.minCohesion) return null;
-  return { id, prop, canonical: borda(orderings), cohesion: Number(cohesion.toFixed(3)) };
+  const canonical = borda(orderings);
+  // Adversary gate: drop keys a zero-knowledge script can already recover.
+  const scriptTau = maxScriptTau(canonical);
+  if (scriptTau >= ENV.maxScriptTau) return null;
+  return { id, prop, canonical, cohesion: Number(cohesion.toFixed(3)), maxScriptTau: Number(scriptTau.toFixed(3)) };
 }
 
 async function generateKeys() {
@@ -162,8 +173,48 @@ async function generateKeys() {
     const key = await mintOneKey(`${prop}-${i}`, prop);
     if (key) keys.push(key);
   }
-  if (keys.length === 0) throw new Error('llm minter produced no keys above the cohesion threshold');
+  if (keys.length === 0) throw new Error('llm minter produced no keys that passed the cohesion and adversary gates');
   return keys;
 }
 
-module.exports = { name: 'llm', generateKeys, callModel, _internals: { meanCohesion, borda, parseOrdering } };
+// --- world rendering (Exp 19) ------------------------------------------------
+function factSentence(f) {
+  if (f.type === 'attr') return `${f.who} is a ${f.trade} of the ${f.guild} guild who lives in ${f.city}.`;
+  if (f.type === 'mentor') return `${f.mentor} is the mentor of ${f.mentee}.`;
+  return `${f.debtor} owes money to ${f.creditor}.`;
+}
+
+const RENDER_PROMPT =
+  'You are the content stage of a fantasy town-sim game. Rewrite the fact list below as a flowing ' +
+  'town chronicle (plain readable English prose, roughly 700-1000 words), following these rules:\n' +
+  "- EVERY fact must remain recoverable without ambiguity: each person's trade, guild and city; " +
+  'every mentor->apprentice relation (with direction); every debt (who owes whom).\n' +
+  "- Vary the phrasing heavily. Don't repeat any sentence pattern more than twice. Mix synonyms " +
+  '(apprentice/protege/student, owes/is in debt to/has an unpaid loan from, mentor/master/teacher), ' +
+  'passive and active voice, and descriptions ("the Pell brewer") where they are unambiguous.\n' +
+  '- Interleave facts about different people; no lists or tables.\n' +
+  '- Do not add new people or facts, and do not leave any out.\n\nOutput only the chronicle.\n\nFacts:\n';
+
+/**
+ * Render a world as varied prose with the configured LLM, then self-check: the same model answers
+ * every question from the prose alone and only questions it gets right are kept (so a lossy render
+ * can never produce an unanswerable challenge).
+ * @param {{nonce:string, world:object}} w   from core.newWorld()
+ * @returns {Promise<{nonce:string, passage:string, qids:string[]}|null>}
+ */
+async function renderWorld({ nonce, world }, { minQuestions = 1 } = {}) {
+  ENV = readEnv();
+  if (!ENV.endpoint || !ENV.key) throw new Error('CARTCHA_LLM_ENDPOINT and CARTCHA_LLM_KEY are required to render worlds');
+  const facts = shuffle(world.facts).map(factSentence).join(' ');
+  const passage = (await callModel(RENDER_PROMPT + facts)).trim();
+  const qs = world.questions.map((q) => `${q.id}: ${q.q}`).join('\n');
+  const check = await callModel(
+    'Read the passage and answer each question with a single word. Output one line per question ' +
+      `in the format "q1: answer" and nothing else.\n\nPASSAGE:\n${passage}\n\nQUESTIONS:\n${qs}`
+  );
+  const got = parseAnswers(check);
+  const qids = world.questions.filter((q) => normalizeAnswer(got[q.id]) === normalizeAnswer(q.answer)).map((q) => q.id);
+  return qids.length >= minQuestions ? { nonce, passage, qids } : null;
+}
+
+module.exports = { name: 'llm', generateKeys, renderWorld, callModel, _internals: { meanCohesion, borda, parseOrdering } };

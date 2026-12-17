@@ -54,6 +54,8 @@ Every CARTCHA challenge must route its difficulty through that intersection.
 3. **No reliance on a timer.**
    Early designs leaned on a sub-second deadline to beat humans. Goal is to avoid this — difficulty
    should be *intrinsic*, not *temporal*. (Note: this makes the human-relay dragon harder — see §5.)
+   **Revised Dec 2026 (§9.5):** intrinsic human-exclusion failed (Exp 17–18), so world challenges use a
+   generous deadline (90 s vs ~15 s for an LLM) for humans, and intrinsic difficulty for scripts.
 
 4. **Dynamic & single-use.**
    Every challenge is freshly generated and never repeats. Each carries a single-use nonce + short TTL.
@@ -158,6 +160,9 @@ prompts — where the model's answer is a near-delta function — ever reach a c
 | 6 | **Generation/mint cost.** Minting needs model calls (generate + N-times self-consistency check). Verify is cheap; mint is not. | ℹ️ Acceptable by design (Principle 2). |
 | 7 | **Outsourceable challenges (Design Law 3).** Anything a script/tool can implement (e.g., "generate 10 random numbers") fails to exclude non-LLMs and gets tool-offloaded by the model. | ✅ Rule: challenges must be non-outsourceable — language/comprehension tasks only. |
 | 8 | **Flatness / storage (the anti-elegance).** The Minted Convergence Battery needs MANY questions (not one), expensive mint (X models × T runs), and — to keep verify cheap — the canonical key must be STORED: a per-challenge lookup table of secrets. Either store answers (flat, stealable, static) OR re-run the reference model at verify (expensive, defeats cheap-verify). Fails the prime-factorization ideal: easy-make / easy-check / hard-guess / single-question / answer-not-stored. | 🔴 **Open.** No trapdoor structure — it's pure empirical agreement, not a one-way function. The dreamed single-question asymmetry is unmet. |
+| 9 | **Imitation (learnable prior).** If the LLM consensus is a low-dimensional function of the input, a cheap non-LLM model trained on harvested answers reproduces it. | 🔴 **Confirmed for nonsense ranking (Exp 17c):** letter-feature regression on 7 harvested items/property → τ +0.56 vs LLM +0.59. Trivial scripts are gated (17a/17b); learned imitators are not. |
+| 10 | **Key perishability.** Canonical keys drift as models update. | 🔴 **Confirmed (Exp 17b):** June golden keys STUPID/SPICY fell to cohesion +0.22/+0.17 on 2026 models. Keys need re-validation on every panel change. |
+| 11 | **Human null is not random.** Humans have systematic sound-symbolic intuitions about pseudowords (§9). | 🔴 The 16c "1 in 4.3M" math assumed uniform guessing and is withdrawn. Needs a real human panel. |
 
 ---
 
@@ -541,6 +546,10 @@ battery run +0.70 ≫ 0.40), a guessing human passes ~1 / 4.3M. With standard ra
 brute-force it. **There is no human strategy better than random** on anchorless nonsense (nothing to anchor
 to ⇒ the shared prior is the LLMs' alone). This is the formal version of the reverse-Turing claim.
 
+> ⚠️ **Withdrawn (Exp 17, Dec 2026).** "No human strategy better than random" is false: `sort by length`
+> scored +0.72 on these keys (17a), and the literature shows humans share sound-symbolic priors (§9.2).
+> The odds above hold only for a uniform guesser.
+
 *Caveats:* (a) the null assumes a true guesser — a human who *recognizes* a non-anchorless item could beat
 random, which is precisely why GATE-1 (mint-time) must reject any item with human-shareable structure
 (cf. 15c fool's gold, 16a EXPENSIVE collapse). (b) Independence across items is assumed; correlated items
@@ -594,6 +603,87 @@ is one of many; an attacker-chosen frame could differ. Confirms direction, not m
 
 ---
 
+## 6.7 Experiment 17 — Attacking the prior (Dec 2026)
+
+Six months on, re-ran the thesis against **scripts that never call an LLM**, a wider 2026 panel
+(Claude Opus 5.5, Claude Haiku 5.5, GPT-6.2 Sol, GPT-6 Luna, Gemini 4 Neon, Grok 4.7, Kimi K3), and the
+literature sweep in §9. Data and scripts: `research/exp17/`.
+
+### 17a. A one-line script passes the shipped battery
+
+Scored zero-knowledge, property-agnostic scripts against the 8 shipped keys (challenge = 6 of 8):
+
+| attacker | mean τ | pass rate @ θ=0.4 |
+|---|:---:|:---:|
+| random permutation | +0.005 | 0% |
+| **`sort by letter count`** | **+0.717** | **100%** |
+| hand-written phonetic "intensity" | +0.733 | 100% |
+| leave-one-key-out linear model on letter features | +0.833 | 100% |
+
+The worst real LLM battery run in 16c was **+0.70**. `tokens.sort(byLength)` beats it. The "prior" the
+battery measured was mostly **longer word = more X**. The variable-length onset+nucleus+coda generator
+leaked the answer. A human who notices the pattern passes too.
+
+### 17b. Length-matched tokens, 7-model panel, 2 runs each
+
+20 items with every token on one CVCVC template (e.g. `kurob, sigez, kesug`), including polarity-flipped
+properties (TINY, GENTLE, SLEEPY), plus 4 controls from the old battery. Deployment framing (16b).
+
+| | cross-model τ | LLM held-out τ¹ | sort alphabetical | intensity | learned (other props) |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **old battery (control)** | +0.37 | +0.51 | **+0.63**² | +0.47 | +0.37 |
+| **length-matched** | +0.51 | +0.60 | +0.33 | +0.09 | +0.25 |
+
+¹ each run scored against the Borda canonical of the *other* models. ² `sort by length` on the controls.
+
+1. **Keys perish.** The June golden controls lost their convergence under 2026 models (STUPID +0.61 → +0.22,
+   SPICY +0.73 → +0.17). On the old keys the length script now scores **above** real LLMs.
+2. **Length-matching helps but doesn't finish the job.** Alphabetical order still gets +0.33: early letters
+   (b, d, f, g) are soft/voiced, late ones (k, s, t, z) are sharp. That's an accidental phonetic heuristic.
+3. **Small models are near the floor.** Per-model session τ: Gemini +0.70, GPT Sol +0.64, Kimi +0.66,
+   Haiku +0.58, Grok +0.56, Opus +0.55, **GPT Luna +0.36**. GPT Luna would fail θ=0.4, so the gap between
+   the weakest honest LLM and the best trivial script is about zero before filtering.
+4. **Held-out gold filtering works against trivial scripts.** Selected gold on run A (cohesion ≥ 0.5,
+   script |τ| < 0.3), scored run B: LLMs **+0.38 to +0.82**, scripts −0.16 to −0.07.
+5. **Wire-format failures.** Both Opus runs broke the output contract on 2 rows (borrowed a token from
+   another row; emitted 7 tokens). The verifier rejects those items automatically.
+
+### 17c. The imitation attack — the decisive one
+
+5 properties (SOUR, DANGEROUS, LOUD, ANCIENT, ROYAL) × 8 fresh length-matched items, 6-model panel. For each
+held-out item, trained a pairwise logistic regression on letter features using only the **other 7 panel
+answers for the same property** (≈ what an attacker harvests from a handful of challenges).
+
+| property | LLM held-out τ | phonetic features | positional letters | both |
+|---|:---:|:---:|:---:|:---:|
+| ancient | +0.61 | +0.23 | +0.38 | +0.43 |
+| dangerous | +0.58 | +0.37 | +0.57 | +0.43 |
+| loud | +0.59 | +0.52 | +0.53 | +0.62 |
+| royal | +0.57 | +0.55 | +0.53 | +0.63 |
+| sour | +0.58 | +0.58 | +0.65 | +0.67 |
+| **all** | **+0.59** | +0.45 | +0.53 | **+0.56** |
+
+A ~50-line non-LLM learner trained on **105 pairwise comparisons per property** scores +0.56, roughly level
+with the average LLM, and **above GPT Luna (+0.36)**. A learner trained only on *other* properties gets
++0.26. Also: Haiku-5.5 echoed the presented order on 36/40 rows (excluded; it would score τ≈0 live,
+because tokens are shuffled per challenge).
+
+**Conclusion:** the nonsense-ranking prior is a **low-dimensional function of letters**. That matches the
+psycholinguistics (§9): phoneme regressions explain up to ~80% of variance in *human* pseudoword judgments.
+So the same structure that makes LLMs agree also makes the prior **human-shareable and cheaply learnable**.
+Mint-time filtering can remove keys that zero-knowledge scripts solve, but not keys that a learner
+fits after harvesting. Because the property list is finite and public, harvesting is cheap.
+
+### What changed in the code
+- LLM minter generates length-matched CVCVC tokens and applies an **adversary gate**
+  (`cartcha/attacks.js`): drop a key if length / alphabetical / consonant-count / intensity reaches
+  |τ| ≥ 0.3 (`CARTCHA_LLM_MAX_SCRIPT_TAU`).
+- Shipped battery replaced with 5 Exp 17 keys that pass the gate (cohesion ≥ 0.45). The old one failed
+  every key. `npm run attack` audits the active pool.
+- Docs no longer claim "humans ≈ random".
+
+---
+
 ## 7. What We Believe We've Established
 
 - **Content-binding/anti-replay is solved** with HMAC-under-the-answer (§3).
@@ -621,6 +711,12 @@ is one of many; an attacker-chosen frame could differ. Confirms direction, not m
 - **Rule-less ORDERING is a high-entropy question** (Exp 15b): ranking 6 nonsense tokens by an anchorless
   property converged 4/4 byte-identical on EXPENSIVE (~9.5 bits from one question) with a convergence
   gradient across properties. Promising answer to the flatness dragon (#8) — pending a human-scatter test.
+- **…but nonsense ranking is imitable (Exp 17).** The shipped battery fell to `sort by length`; length-matched
+  keys block trivial scripts but a small letter-feature learner trained on harvested answers matches the
+  average LLM. Convergence on nonsense tokens comes from **phonetic structure**, the same structure that
+  drives human sound symbolism. It is **not** an LLM-exclusive signal.
+- **Every key is perishable and every panel has a weak member.** Re-validate keys per model generation;
+  GPT Luna-class models sit at τ ≈ +0.36, below θ=0.4.
 
 ## 8. Biggest Open Questions (next targets)
 
@@ -640,6 +736,14 @@ is one of many; an attacker-chosen frame could differ. Confirms direction, not m
    replace long batteries of 1-bit forced-choices — and do humans actually *scatter* on the rankings that
    LLMs converge on, or is convergence driven by phonetic/morphological grounding humans share (fool's
    gold)? Needs a human-panel test on the convergent orderings (EXPENSIVE, ROUND).
+8. 🔴 **Find a primitive whose cheapest implementation IS an LLM (Exp 17).** The bar is economic: passing
+   must be cheaper with an LLM call than with any learned imitator. That points away from low-dimensional
+   phonetic priors and toward tasks needing **open-vocabulary world knowledge plus composition** (novel
+   real-word scenarios, open property space), where an imitator would need an LLM-sized model to generalize.
+   Trade-off: those tasks are more human-accessible, so the human-exclusion leg must come from somewhere else.
+9. ⚠️ **Provenance as a complement.** Behavioral tests prove resemblance, not origin. Industry is converging
+   on signed agent identity (Web Bot Auth / RFC 9421) and research on proof-of-inference (TOPLOC, zkLLM).
+   A CARTCHA pass could be one signal alongside those, rather than the whole proof (§9.2).
 
 ---
 
@@ -682,7 +786,171 @@ corroborate CARTCHA's experimental record — and one of them hands us a new min
    that some round-trip fidelity is the reconstructor being clever, not genuine shared structure. ⇒ Treat
    as supporting theory, not validation of the cross-vendor claim.
 
+### 9.2 Literature sweep (Dec 2026)
+
+Four parallel research passes. Headline sources and what they mean for CARTCHA:
+
+**The human null is not random (threatens Dragon #11):**
+- Lacey et al. 2024 (bioRxiv 10.1101/2024.09.03.610970): phonetic-category regressions explain **81%/76%** of
+  item-mean variance for rounded/pointed pseudoword ratings, 47%/31% bright/dark. Phoneme models best in 12/16
+  dimensions in the revised preprint.
+- Aryani et al. 2020 (PMC7425366): 940 pseudowords, two 35-person groups, arousal ratings correlate **r = .73**.
+  LOUD/DANGEROUS-type properties are human-shared.
+- Westbury et al. 2016/2018: nonword humor and 18 semantic categories predictable from letter statistics.
+- Ćwiek et al. 2022: bouba/kiki holds in 17/25 languages; Blasi et al. 2016: sound–meaning biases across
+  6,452 word lists.
+- Marklová et al. 2025 (arXiv 2501.05643): **best wedge evidence** — model–model correctness correlation
+  .69–.73 vs human–human .46–.55 on iconic vocabularies. LLMs agree with each other more than humans do,
+  but human signal is substantial.
+- Planning estimate (research agent, not measured): individual human τ vs LLM consensus ≈ **+0.15**
+  (range 0 to +0.3). At mean τ = +0.2, the 16c pass odds go from 1 in millions to roughly **1 in 170**.
+
+**Cross-model convergence is real but task-dependent (supports, with caveats):**
+- Artificial Hivemind (Jiang et al. 2025, arXiv 2510.22954): 70+ models, cross-model response similarity .71–.82.
+- Correlated Errors (Kim et al. 2025, arXiv 2506.07962): models share the same wrong answer 60% vs 33% chance.
+- LLM-as-Judge geometry (Mukherjee et al. 2026, arXiv 2606.03043): 42 judges agree with each other more than
+  with humans. "Models agree with each other, not readers" (arXiv 2607.29274) shows the same.
+- **Cuts the other way:** Idiosyncrasies in LLMs (Sun et al. 2025): 97% five-way vendor classification;
+  LLMmap: 42 versions identified in 8 queries. Vendor splits are expected on some items, which matches 17b.
+- Drift: Chen, Zaharia & Zou 2023: GPT-4 behavior changed substantially in 3 months. Matches Dragon #10.
+
+**Prior art on proving AI-ness (positions CARTCHA):**
+- aCAPTCHA (Xu et al. 2026, arXiv 2603.07116): closest academic prior art. Timed, three rounds, human
+  performance *simulated*, no relay resistance.
+- Deployed reverse-CAPTCHAs (Moltbook obfuscated arithmetic, BOTCHA SHA-256 speed + templated reasoning,
+  MoltCaptcha): prove automation or parsing, not LLM origin. WIRED (Feb 2026) infiltrated Moltbook as a human.
+- Industry identity: Cloudflare Web Bot Auth (Ed25519-signed requests, RFC 9421), OpenAI signs Operator
+  traffic, Google AP2 mandates, Visa Trusted Agent Protocol, Mastercard Agent Pay, Know-Your-Agent (Sep 2026).
+  All prove **operator/key identity**, not that an LLM produced the request. That's the gap CARTCHA targets.
+
+**Determinism, eval-awareness, proofs:**
+- Thinking Machines 2025: temp-0 nondeterminism comes from batch-variant reductions; fixable within one
+  stack, not across stacks. "The Silent Hyperparameter" (arXiv 2605.19537): backends alone shift benchmark
+  scores up to 16.6 pp. Graded τ verification is the right call over exact-match HMAC.
+- Needham et al. 2025: models detect evals (AUC .83). The Sonnet 4.5 system card and NLA (2026) report
+  unverbalized awareness. Deployment framing helps (16b) but is not a security boundary.
+- TOPLOC (Prime Intellect 2025) and zkLLM (2024): proof-of-inference for a committed model is feasible for
+  cooperative open-weight providers. It still doesn't stop a human relaying the challenge.
+- Kumar et al. 2025 (bioRxiv 2024.09.27.615393): non-neural kNN on acoustic features predicts human pseudoword
+  judgments. Independently predicted the Exp 17c result.
+
+**Arithmetic corrections from the sweep:** exact enumeration gives P(random 6 items mean τ ≥ 0.4) = 1 in 5.69M
+(16c's 1 in 4.3M was a normal approximation). Single item: 98/720 = 13.6%. τ ≥ 0.4 on a 6-token item still
+allows 4.5 inversions out of 15 pairs.
+
+### 9.3 Neuralese and content-ID sweep (Dec 2026)
+
+Prompted by two new directions: "neuralese" (model-only communication) and "content ID" (proving origin).
+The project owner also accepts a **hard minimum model tier**, so small-model failure is now a feature.
+
+**Latent neuralese is not reachable through text APIs.**
+- Coconut (Hao et al., Meta 2024), LatentMAS (Zou et al. 2025, shared KV caches, 4× faster), ThoughtComm
+  (Zheng et al. 2025), activation communication (Ramesh & Li 2025, +27%), and Interlat (Du et al. 2025,
+  Qwen→Llama via a trained adapter) all need internal activations. Serializing a vector as text doesn't hand
+  it to the model. Open-weight clients only.
+- vec2vec (Jha et al. 2025) translates embedding spaces, but unrelated-model runs converged in only 3/15.
+- Chain-of-Thought Monitorability (Korbak, Balesni et al. 2025, authors across OpenAI/Anthropic/DeepMind):
+  labs actively want reasoning and inter-agent channels to stay human-legible.
+
+**Text-level "neuralese" has a capability floor but no script resistance by itself.**
+- Secret Collusion (Motwani et al. 2024): GPT-4 decoded Base64 92% / Caesar 54%; GPT-3.5 0% / 1%. A real
+  model floor, but any program decodes these.
+- Prompt compression (LLMLingua 1/2, Microsoft) transfers across models, but it's largely extractive, so a
+  keyword script recovers much of it. Shogtongue (2023) self-compression was never benchmarked cross-vendor.
+- **GlossoGen** (Stengel-Eskin et al., Sep 2026, arXiv 2609.01491): Claude and GPT agent pairs evolved
+  compressed compositional conventions under communication pressure; Qwen3-32B / Llama-3.3-70B pairs did
+  not. A Llama-70B newcomer partially learned a Sonnet language from examples. Best evidence of a
+  capability-gated, partly cross-family text code.
+- Compositional emergent languages are also easier to imitate (Cheng et al. 2023), the same trade-off as Exp 17.
+
+**Content ID / provenance moved a lot since June.**
+- Anthropic now watermarks Claude text (SynthID-Text variant, Sep 2026; private-preview detector). OpenAI
+  ships textGrain (EU default on; API opt-in; detector by application). Google watermarks Gemini app text.
+  EU AI Act Art. 50 text marking has applied since Aug 2026, but the Code of Practice exempts text under
+  ~200 tokens. All detectors are gated, statistical, and can't mark a short answer, so **watermarks don't fit
+  CARTCHA's short answers**.
+- Content-ID-style matching and model fingerprinting (LLMmap 95% over 42 versions; Idiosyncrasies 97%) are
+  classifiers of resemblance, not proof of origin.
+- **Attested signed inference receipts** (e.g. TEE gateways that sign request/response hashes; NVIDIA H100
+  CC, Azure Confidential AI) can bind *nonce → exact prompt → exact response → model claim*. Unforgeable by
+  scripts, kills replay. Limited to cooperating providers; weight identity is only as strong as the attestation.
+- Every source agrees: **nothing distinguishes an autonomous agent from a human relaying through an allowed
+  model** at the protocol level.
+
+### 9.4 Exp 18 pilot — "compressed relational world" (stopped at step 1)
+
+Design: code generates a fresh fact graph (6 people, guild/city, mentor chain, debts) with multi-hop
+questions whose answers are **computed by code**, so the server could re-derive answers from a seed instead
+of storing them (a partial answer to Dragon #8). A strong model compresses the graph into model-only text;
+a panel decodes it.
+
+Result at the compression step:
+- **Claude Opus 5.5 refused to make the channel hard for humans to read**, citing oversight of
+  agent-to-agent traffic. It produced a compact *readable* notation instead (`Solik Thorn/Oru | m: Balev→Solik`).
+- **GPT-6.2 Sol complied but produced legible structured notation** (`Thorn@Oru(Solik,Seten) |
+  mentor:Gomug→Balev→Solik→…`). It was accurate and cleverly chained debts into paths, but a human or a regex
+  parses it.
+
+**Takeaway:** frontier models are aligned to keep inter-model channels monitorable. Human-opaque neuralese
+works against alignment by design, so a CARTCHA that depends on it is fragile and hard to defend. We did not try to
+prompt around the refusal. Opacity was always a nice-to-have (Principle 6). Human exclusion needs another
+source.
+
+### 9.5 Exp 19 — Generated worlds + deadline (the new default)
+
+**Decision (project owner, Dec 2026):** human exclusion comes from **volume plus a deadline**; script
+exclusion comes from **reading comprehension over LLM-written prose**; a provenance lane is prototyped
+alongside. That revises Principle 3 (no timers).
+
+**Design:** code derives a 30-person world (trade/guild/city, a mentor tree, one debt each) and 15 multi-hop
+questions from `seed = HMAC(secret, nonce)`. Answers are computed from the graph, so verify **re-derives**
+them and nothing is stored (partially slays Dragon #8). An LLM renders the 89 facts as ~900 words of varied
+prose (synonyms, voice changes, descriptions like "the Vask tanner"). Pass = ≥ 13/15 before a 90 s deadline.
+
+| solver | score | wall time¹ |
+|---|:---:|:---:|
+| Claude Opus 5.5, GPT-6.2 Sol, GPT-6 Luna, Claude Haiku 5.5, Kimi K3 | **15/15** | 10–16 s |
+| Gemini 4 Neon, Grok 4.7 | **15/15** | 26 s |
+| hand-written regex relation extractor (LLM prose) | **1/15** | — |
+| same extractor vs demo **template** prose | 5/15 | — |
+| template-aware extractor vs demo template prose | **13/15 (passes)** | — |
+| live server, template world, Gemini via agent API | 15/15, pass, replay rejected | 56 s² |
+
+¹ includes agent harness overhead. ² includes orchestration between fetching and submitting.
+
+**Findings:**
+1. **Clean LLM/script separation on LLM-rendered prose.** The regex extractor recovered only 8/29 mentor and
+   11/30 debt edges, because the prose never repeats a pattern. Any script good enough to parse it is, in
+   effect, a language model.
+2. **Demo templates are scriptable.** Public templates mean a template-aware parser recovers every edge
+   (29/29, 30/30) and passes. Demo mode is for kicking the tyres; real traffic needs `self-hosted`. The
+   server now warns on boot.
+3. **Tier 1 is not a model-size floor.** Haiku and GPT Luna scored 15/15 too. `tier: 2` adds 3-hop
+   questions; it is implemented but **not yet calibrated** against small models.
+4. **Self-check makes LLM rendering safe.** The renderer re-answers every question from its own prose and
+   drops any it gets wrong, so a lossy render can't produce an unanswerable challenge. (Mock-tested.)
+5. **Human timing is still unmeasured.** Estimated at 15–30 min to read ~900 words and chase 15 multi-hop
+   lookups, versus a 90 s deadline. Needs a real human timing study.
+
+**Threat model now:**
+- ❌ **Unaided human:** too slow (deadline), pending the timing study.
+- ❌ **Hand-written script:** fails on LLM-written prose.
+- ⚠️ **Learned imitator:** must do open-domain reading comprehension on unseen prose, i.e. be a language
+  model. Small LMs pass tier 1, which is fine as long as the floor is set by tier.
+- ✅ **Any capable LLM:** passes in one call.
+- 😐 **Human relay:** passes. Unsolvable for text-only schemes; attested receipts (§9.3) prove which
+  model answered, not who asked.
+
+**Provenance lane (prototype):** `receipts.js` verifies Ed25519-signed receipts from allowlisted providers,
+binding `sha256(rawRequest)` (which must contain the challenge id) and `sha256(rawResponse)` (which must
+contain exactly the submitted answers), with an optional model allowlist and `require` policy. It's tested
+against bad signatures, swapped answers, a missing nonce, a disallowed model and a missing receipt.
+
+Artifacts: `research/exp19/`.
+
 ---
 
-*Status: early research. Mechanism validated in miniature; central philosophical dragon (#3) still
-unslain. Onward.* 💅
+*Status: early research. Exp 17 broke the nonsense-ranking primitive. Exp 18 found frontier models won't build
+human-opaque channels. Exp 19 made generated worlds + a deadline the default: every LLM passes, a parser fails,
+and answers are never stored. Next: human timing study, tier-2 calibration, attacks on LLM-rendered prose.
+The human-relay dragon (#3) is still unslain. Onward.* 💅

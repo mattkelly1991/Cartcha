@@ -32,6 +32,11 @@ app.use(
   createCartchaRouter({
     mode: process.env.CARTCHA_MODE,
     secret: process.env.CARTCHA_SECRET,
+    world: {
+      deadlineMs: process.env.CARTCHA_WORLD_DEADLINE_MS,
+      minCorrect: process.env.CARTCHA_WORLD_MIN_CORRECT,
+      tier: process.env.CARTCHA_WORLD_TIER,
+    },
     onReady: (info) =>
       console.log(`[cartcha] mode=${info.mode} minter=${info.minter} keys=${info.count}`),
   })

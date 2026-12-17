@@ -2,12 +2,13 @@
  * CARTCHA widget — the shippable client.
  *
  * Renders a reCAPTCHA-style "I am not a human" toggle. On activation it fetches a
- * challenge (sets of nonsense tokens to rank by a property), lets an LLM answer, submits,
- * and resolves to pass/fail. Humans can't reliably solve it; an LLM can.
+ * challenge, lets an LLM answer, submits, and resolves to pass/fail.
  *
  * Integration for an AI agent driving a browser:
- *   const c = await window.cartcha.start();        // -> { challengeId, items, instructions }
- *   // rank each item's tokens least -> most of item.prop
+ *   const c = await window.cartcha.start();
+ *   // world (default):  read c.passage, answer each of c.questions with one word
+ *   await window.cartcha.submit({ q1: 'Saveg', q2: 'Vask', ... });
+ *   // ranking (legacy): rank each item's tokens least -> most of item.prop
  *   await window.cartcha.submit({ [itemId]: [orderedTokens...] });
  */
 (function () {
@@ -76,18 +77,34 @@
     const inner = state.el.querySelector('.cartcha-panel-inner');
     inner.innerHTML = '';
     inner.appendChild(h('h4', null, 'Prove you are an AI'));
-    inner.appendChild(
-      h('p', 'cartcha-hint', 'Order each set of tokens from LEAST to MOST of the named property.')
-    );
-
-    challenge.items.forEach((it) => {
-      const item = h('div', 'cartcha-item');
-      item.appendChild(h('div', 'cartcha-prop', it.prop));
-      const chips = h('div', 'cartcha-chips');
-      it.tokens.forEach((t) => chips.appendChild(h('span', 'cartcha-chip', t)));
-      item.appendChild(chips);
-      inner.appendChild(item);
-    });
+    if (challenge.type === 'world') {
+      inner.appendChild(
+        h('p', 'cartcha-hint', `Read the chronicle, then answer ${challenge.minCorrect}+ of ` +
+          `${challenge.questions.length} questions within ${Math.round(challenge.deadlineMs / 1000)}s.`)
+      );
+      const passage = h('div', 'cartcha-passage');
+      passage.textContent = challenge.passage;
+      inner.appendChild(passage);
+      const list = h('ol', 'cartcha-questions');
+      challenge.questions.forEach((q) => {
+        const li = h('li');
+        li.textContent = q.q;
+        list.appendChild(li);
+      });
+      inner.appendChild(list);
+    } else {
+      inner.appendChild(
+        h('p', 'cartcha-hint', 'Order each set of tokens from LEAST to MOST of the named property.')
+      );
+      challenge.items.forEach((it) => {
+        const item = h('div', 'cartcha-item');
+        item.appendChild(h('div', 'cartcha-prop', it.prop));
+        const chips = h('div', 'cartcha-chips');
+        it.tokens.forEach((t) => chips.appendChild(h('span', 'cartcha-chip', t)));
+        item.appendChild(chips);
+        inner.appendChild(item);
+      });
+    }
 
     inner.appendChild(h('div', 'cartcha-status'));
     inner.appendChild(
@@ -115,6 +132,7 @@
     try {
       const res = await fetch(url('/challenge'), { method: 'POST' });
       const challenge = await res.json();
+      if (!res.ok || challenge.error) throw new Error(challenge.error || `HTTP ${res.status}`);
       state.challenge = challenge;
       window.cartcha.challenge = challenge;
       renderChallenge(challenge);
@@ -129,35 +147,46 @@
     }
   }
 
-  /** Submit answers { itemId: [orderedTokens] } for the active challenge. */
-  async function submit(answers) {
+  /**
+   * Submit answers for the active challenge.
+   *   world:   { q1: "answer", ... }
+   *   ranking: { itemId: [orderedTokens] }
+   * @param {object} answers
+   * @param {{receipt?:object, rawRequest?:string, rawResponse?:string}} [provenance] optional
+   *   attested inference receipt (see cartcha/receipts.js)
+   */
+  async function submit(answers, provenance) {
     if (!state.challenge) throw new Error('no active challenge');
     setCheck('loading');
     status('Verifying\u2026');
     const res = await fetch(url('/verify'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ challengeId: state.challenge.challengeId, answers }),
+      body: JSON.stringify(Object.assign({ challengeId: state.challenge.challengeId, answers }, provenance || {})),
     });
     const result = await res.json();
     handleResult(result);
     return result;
   }
 
+  function scoreText(result) {
+    return result.total != null
+      ? `${result.score}/${result.total} correct, need ${result.threshold}`
+      : `\u03c4=${result.score} vs ${result.threshold}`;
+  }
+
   function handleResult(result) {
     if (result.pass) {
       state.failed = false;
       setCheck('pass');
-      status(`Verified \u2713  (\u03c4=${result.score} \u2265 ${result.threshold})`, 'ok');
+      status(`Verified \u2713  (${scoreText(result)})`, 'ok');
       panel(false);
       const token = result.token;
       setTimeout(() => state.opts.onPass(token), 700);
     } else {
       state.failed = true;
       setCheck('fail');
-      const why = result.error
-        ? result.error.replace(/_/g, ' ')
-        : `\u03c4=${result.score} < ${result.threshold}`;
+      const why = result.error ? result.error.replace(/_/g, ' ') : scoreText(result);
       status(`Failed: ${why}. Click to retry.`, 'err');
       state.opts.onFail(result);
     }

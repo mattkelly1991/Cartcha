@@ -21,9 +21,16 @@
  *                   createCartchaRouter({ mode: 'hosted', hosted: { url, key } })
  *
  * Routes mounted (relative to the mount path), identical in every mode:
- *   POST /challenge      -> mint a challenge        { challengeId, items, instructions, threshold }
- *   POST /verify         -> score a submission      { pass, score, threshold, token? }
+ *   POST /challenge      -> mint a challenge
+ *                           world:   { challengeId, type:'world', passage, questions, minCorrect, deadlineMs }
+ *                           ranking: { challengeId, type:'ranking', items, instructions, threshold }
+ *   POST /verify         -> score a submission { challengeId, answers, receipt?, rawRequest?, rawResponse? }
+ *                           -> { pass, score, threshold, token?, provenance? }
  *   GET  /result?token=  -> validate a success token { valid }
+ *
+ * Options also accepted (forwarded to core.configure): challengeType ('world' | 'ranking'),
+ * world { people, questions, minCorrect, deadlineMs, tier }, and receipts { trusted, require }
+ * for the attested-receipt provenance lane (see receipts.js).
  *
  * Mode is resolved from (in order): options.mode, CARTCHA_MODE env, inference
  * (hosted key -> hosted, llm config -> self-hosted), else 'demo'.
@@ -32,7 +39,7 @@
 
 const express = require('express');
 const core = require('./core');
-const { initMinter } = require('./providers');
+const { initMinter, refillWorldPool } = require('./providers');
 const { createHostedClient } = require('./hosted');
 
 const MODES = ['demo', 'self-hosted', 'hosted'];
@@ -79,6 +86,9 @@ function createCartchaRouter(options = {}) {
 // --- demo + self-hosted: mint and verify on this server ---------------------
 function buildLocalRouter(options, mode) {
   core.configure(options);
+  // Self-hosted must never fall back to public-template prose (a template-aware script passes it);
+  // it answers 503 until an LLM-rendered world is ready instead.
+  core.configure({ world: { templateFallback: mode !== 'self-hosted' } });
 
   // demo -> static battery; self-hosted -> your LLM minter.
   process.env.CARTCHA_MINTER = mode === 'self-hosted' ? 'llm' : 'static';
@@ -103,14 +113,22 @@ function buildLocalRouter(options, mode) {
   const router = express.Router();
   router.use(express.json({ limit: '64kb' }));
 
-  router.post('/challenge', (_req, res) => res.json(core.mintChallenge()));
+  router.post('/challenge', (_req, res) => {
+    const challenge = core.mintChallenge();
+    if (mode === 'self-hosted' && core.CONFIG.challengeType === 'world') refillWorldPool(core).catch(() => {});
+    if (challenge.error) {
+      res.set('Retry-After', String(Math.ceil((challenge.retryAfterMs || 5000) / 1000)));
+      return res.status(503).json(challenge);
+    }
+    res.json(challenge);
+  });
 
   router.post('/verify', (req, res) => {
-    const { challengeId, answers } = req.body || {};
+    const { challengeId, answers, receipt, rawRequest, rawResponse } = req.body || {};
     if (!challengeId) {
       return res.status(400).json({ pass: false, error: 'missing_challengeId' });
     }
-    res.json(core.verifyChallenge(challengeId, answers));
+    res.json(core.verifyChallenge(challengeId, answers, { receipt, rawRequest, rawResponse }));
   });
 
   router.get('/result', (req, res) => {

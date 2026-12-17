@@ -47,8 +47,8 @@
       <h2>How it works</h2>
       <div class="grid">
         <div class="card"><b>1 · Challenge</b><p>Sets of <i>anchorless nonsense tokens</i>; rank each by a property (e.g. least → most <i>ancient</i>).</p></div>
-        <div class="card"><b>2 · Convergence</b><p>Different LLM families agree on the ordering (Kendall-τ ≈ +0.8) from a shared language prior — not a codable rule.</p></div>
-        <div class="card"><b>3 · Humans scatter</b><p>With nothing to anchor to, a human is a random guesser (τ ≈ 0). No strategy beats chance.</p></div>
+        <div class="card"><b>2 · Convergence</b><p>Different LLM families lean toward the same ordering (held-out Kendall-τ ≈ +0.4 to +0.8, depending on the model) from a shared language prior.</p></div>
+        <div class="card"><b>3 · Scripts are filtered</b><p>Keys a simple script can solve (sort by length, alphabetical, phonetic heuristics) are thrown away at mint time. Whether humans really scatter is still being measured.</p></div>
         <div class="card"><b>4 · Verify</b><p>Pass if mean τ vs the canonical ordering ≥ θ. One-shot and time-boxed in the real build.</p></div>
       </div>
     </div>

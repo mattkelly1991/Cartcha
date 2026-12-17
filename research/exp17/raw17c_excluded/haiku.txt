@@ -1,0 +1,5 @@
+roy2: darug, nurog, dorep, sunoz, vivis, kifik
+sou1: vezas, belim, mubur, sogur, doruz, lemez
+sou5: nenus, nagut, bulis, dopos, piban, ketez
+dan2: femuz, gokul, pogiz, megud, fogog, rikug
+(remaining 36 rows identical to presented order)

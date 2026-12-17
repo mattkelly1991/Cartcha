@@ -1,0 +1,371 @@
+{
+ "summary": {
+  "ancient": {
+   "cross": 0.5366666666666666,
+   "loo": 0.6083333333333334,
+   "llm_min": 0.3833333333333333,
+   "phon": 0.23333333333333334,
+   "pos": 0.38333333333333336,
+   "both": 0.43333333333333335,
+   "xprop": 0.18333333333333335
+  },
+  "dangerous": {
+   "cross": 0.4944444444444444,
+   "loo": 0.5777777777777777,
+   "llm_min": 0.2,
+   "phon": 0.3666666666666667,
+   "pos": 0.5666666666666667,
+   "both": 0.43333333333333335,
+   "xprop": 0.3
+  },
+  "loud": {
+   "cross": 0.48444444444444446,
+   "loo": 0.5888888888888889,
+   "llm_min": 0.23333333333333334,
+   "phon": 0.5166666666666667,
+   "pos": 0.5333333333333333,
+   "both": 0.6166666666666667,
+   "xprop": 0.23333333333333334
+  },
+  "royal": {
+   "cross": 0.42000000000000004,
+   "loo": 0.5666666666666667,
+   "llm_min": 0.11666666666666667,
+   "phon": 0.55,
+   "pos": 0.5333333333333334,
+   "both": 0.6333333333333333,
+   "xprop": 0.3
+  },
+  "sour": {
+   "cross": 0.45111111111111113,
+   "loo": 0.5833333333333334,
+   "llm_min": 0.16666666666666669,
+   "phon": 0.5833333333333334,
+   "pos": 0.65,
+   "both": 0.6666666666666666,
+   "xprop": 0.26666666666666666
+  }
+ },
+ "canon": {
+  "roy2": [
+   "kifik",
+   "nurog",
+   "dorep",
+   "darug",
+   "vivis",
+   "sunoz"
+  ],
+  "sou1": [
+   "belim",
+   "mubur",
+   "doruz",
+   "sogur",
+   "vezas",
+   "lemez"
+  ],
+  "sou5": [
+   "piban",
+   "dopos",
+   "nenus",
+   "bulis",
+   "nagut",
+   "ketez"
+  ],
+  "dan2": [
+   "femuz",
+   "megud",
+   "pogiz",
+   "gokul",
+   "fogog",
+   "rikug"
+  ],
+  "anc1": [
+   "fibem",
+   "mobup",
+   "pudaz",
+   "netez",
+   "piror",
+   "semel"
+  ],
+  "anc3": [
+   "nenuv",
+   "mavub",
+   "vodiz",
+   "nulom",
+   "rovir",
+   "morot"
+  ],
+  "dan4": [
+   "ponif",
+   "bagom",
+   "satut",
+   "tirik",
+   "vurin",
+   "varug"
+  ],
+  "anc5": [
+   "gigiz",
+   "vivop",
+   "bediz",
+   "nepes",
+   "rolop",
+   "bomul"
+  ],
+  "anc6": [
+   "ripet",
+   "tibim",
+   "vapan",
+   "zenap",
+   "mezir",
+   "ledum"
+  ],
+  "lou5": [
+   "luvev",
+   "merus",
+   "sedut",
+   "veret",
+   "piput",
+   "vataz"
+  ],
+  "sou2": [
+   "refal",
+   "dudun",
+   "tevop",
+   "pinit",
+   "gufok",
+   "tusiz"
+  ],
+  "lou7": [
+   "resim",
+   "sovev",
+   "sonam",
+   "vutes",
+   "donon",
+   "zozov"
+  ],
+  "dan7": [
+   "kemil",
+   "dosib",
+   "megop",
+   "dunan",
+   "dorup",
+   "zalig"
+  ],
+  "roy5": [
+   "nipif",
+   "toteb",
+   "gabeb",
+   "kezib",
+   "favim",
+   "keluz"
+  ],
+  "dan0": [
+   "mesis",
+   "nadot",
+   "valep",
+   "surov",
+   "zirab",
+   "vamog"
+  ],
+  "lou0": [
+   "nikid",
+   "tulid",
+   "vafuf",
+   "dibop",
+   "sobaf",
+   "tabip"
+  ],
+  "sou3": [
+   "fimam",
+   "tadem",
+   "busol",
+   "liput",
+   "samek",
+   "zuzad"
+  ],
+  "dan1": [
+   "depas",
+   "seduf",
+   "lefaz",
+   "revip",
+   "ludas",
+   "rebar"
+  ],
+  "lou2": [
+   "sisoz",
+   "tosuv",
+   "poseg",
+   "reteg",
+   "nazor",
+   "bubaz"
+  ],
+  "roy7": [
+   "kakef",
+   "pefam",
+   "nezen",
+   "sikas",
+   "zakus",
+   "kamol"
+  ],
+  "roy0": [
+   "tabap",
+   "lofil",
+   "sipes",
+   "tifez",
+   "remil",
+   "kamir"
+  ],
+  "roy1": [
+   "pudok",
+   "guzuf",
+   "tovop",
+   "rapen",
+   "vuboz",
+   "tozin"
+  ],
+  "dan5": [
+   "nalit",
+   "gamel",
+   "nomed",
+   "sikib",
+   "kerik",
+   "vuriz"
+  ],
+  "sou7": [
+   "debeg",
+   "genag",
+   "nuzov",
+   "tikap",
+   "kizib",
+   "vezef"
+  ],
+  "lou6": [
+   "tivif",
+   "vepus",
+   "givam",
+   "lugod",
+   "perup",
+   "kogut"
+  ],
+  "anc4": [
+   "ninav",
+   "vasup",
+   "pazod",
+   "zisum",
+   "batak",
+   "muzur"
+  ],
+  "anc0": [
+   "fobap",
+   "refil",
+   "vavin",
+   "kinan",
+   "ferut",
+   "mesod"
+  ],
+  "lou3": [
+   "sisud",
+   "toluv",
+   "pebaf",
+   "tagel",
+   "dedoz",
+   "fukuv"
+  ],
+  "sou4": [
+   "mafub",
+   "gavig",
+   "raguf",
+   "zenaf",
+   "zunud",
+   "zuvit"
+  ],
+  "dan3": [
+   "nubil",
+   "getab",
+   "barum",
+   "repiz",
+   "kugag",
+   "zuros"
+  ],
+  "roy4": [
+   "gibip",
+   "bisot",
+   "mibad",
+   "gezug",
+   "femas",
+   "rarav"
+  ],
+  "roy6": [
+   "rerub",
+   "gizat",
+   "zibak",
+   "tanag",
+   "vuzor",
+   "toros"
+  ],
+  "roy3": [
+   "tifof",
+   "zibub",
+   "bunem",
+   "sinup",
+   "tozoz",
+   "gezuv"
+  ],
+  "lou4": [
+   "rinid",
+   "febed",
+   "nuzis",
+   "nitek",
+   "pikes",
+   "toguk"
+  ],
+  "sou6": [
+   "milud",
+   "togeg",
+   "samep",
+   "denek",
+   "voriv",
+   "zekal"
+  ],
+  "anc2": [
+   "bepon",
+   "nefak",
+   "gusek",
+   "nirid",
+   "ratat",
+   "robor"
+  ],
+  "anc7": [
+   "dilis",
+   "lezop",
+   "tikom",
+   "legus",
+   "marev",
+   "rakos"
+  ],
+  "lou1": [
+   "nalik",
+   "benom",
+   "gamev",
+   "tufun",
+   "vonog",
+   "razot"
+  ],
+  "dan6": [
+   "befim",
+   "gonol",
+   "vodap",
+   "zepul",
+   "kitez",
+   "tituk"
+  ],
+  "sou0": [
+   "nepad",
+   "ralos",
+   "naras",
+   "vonus",
+   "pugad",
+   "satuz"
+  ]
+ }
+}

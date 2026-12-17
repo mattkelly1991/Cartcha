@@ -1,0 +1,196 @@
+[
+ {
+  "id": "w0",
+  "people": [
+   "Balev",
+   "Balif",
+   "Kamor",
+   "Seten",
+   "Gomug",
+   "Solik"
+  ],
+  "facts": [
+   "Solik belongs to the Thorn guild and lives in Oru.",
+   "Balif owes money to Balev.",
+   "Gomug belongs to the Thorn guild and lives in Pell.",
+   "Gomug owes money to Balev.",
+   "Solik owes money to Gomug.",
+   "Balif is the mentor of Kamor.",
+   "Balev belongs to the Tide guild and lives in Pell.",
+   "Seten owes money to Gomug.",
+   "Seten belongs to the Thorn guild and lives in Oru.",
+   "Balif belongs to the Tide guild and lives in Vask.",
+   "Balev is the mentor of Solik.",
+   "Solik is the mentor of Balif.",
+   "Kamor belongs to the Ember guild and lives in Oru.",
+   "Balev owes money to Solik.",
+   "Gomug is the mentor of Balev.",
+   "Kamor is the mentor of Seten.",
+   "Kamor owes money to Solik."
+  ],
+  "questions": [
+   {
+    "kind": "mentor2",
+    "q": "Who is the mentor of Kamor's mentor?",
+    "answer": "Solik",
+    "subject": "Kamor"
+   },
+   {
+    "kind": "debt_mentor",
+    "q": "Who mentors the person that Balif owes money to?",
+    "answer": "Gomug",
+    "subject": "Balif"
+   },
+   {
+    "kind": "owes_samecity",
+    "q": "Who owes money to Solik and lives in the same city as Solik?",
+    "answer": "Kamor",
+    "subject": "Solik"
+   }
+  ]
+ },
+ {
+  "id": "w1",
+  "people": [
+   "Dosig",
+   "Bidun",
+   "Mulap",
+   "Nasuk",
+   "Rorev",
+   "Fofoz"
+  ],
+  "facts": [
+   "Nasuk is the mentor of Fofoz.",
+   "Mulap is the mentor of Rorev.",
+   "Nasuk owes money to Mulap.",
+   "Mulap owes money to Bidun.",
+   "Fofoz owes money to Rorev.",
+   "Rorev is the mentor of Bidun.",
+   "Mulap belongs to the Ember guild and lives in Vask.",
+   "Rorev belongs to the Thorn guild and lives in Oru.",
+   "Dosig owes money to Mulap.",
+   "Dosig belongs to the Ember guild and lives in Oru.",
+   "Bidun belongs to the Tide guild and lives in Oru.",
+   "Fofoz is the mentor of Dosig.",
+   "Bidun is the mentor of Nasuk.",
+   "Fofoz belongs to the Ember guild and lives in Oru.",
+   "Bidun owes money to Mulap.",
+   "Nasuk belongs to the Ember guild and lives in Vask.",
+   "Rorev owes money to Mulap."
+  ],
+  "questions": [
+   {
+    "kind": "debt_mentor",
+    "q": "Who mentors the person that Fofoz owes money to?",
+    "answer": "Mulap",
+    "subject": "Fofoz"
+   },
+   {
+    "kind": "mentor2",
+    "q": "Who is the mentor of Fofoz's mentor?",
+    "answer": "Bidun",
+    "subject": "Fofoz"
+   },
+   {
+    "kind": "owes_samecity",
+    "q": "Who owes money to Rorev and lives in the same city as Rorev?",
+    "answer": "Fofoz",
+    "subject": "Rorev"
+   }
+  ]
+ },
+ {
+  "id": "w2",
+  "people": [
+   "Dopus",
+   "Kotaf",
+   "Kekul",
+   "Motur",
+   "Keguz",
+   "Vonal"
+  ],
+  "facts": [
+   "Kekul owes money to Motur.",
+   "Kotaf belongs to the Ember guild and lives in Oru.",
+   "Motur owes money to Vonal.",
+   "Vonal belongs to the Tide guild and lives in Pell.",
+   "Dopus owes money to Kotaf.",
+   "Kekul is the mentor of Dopus.",
+   "Motur belongs to the Thorn guild and lives in Vask.",
+   "Motur is the mentor of Keguz.",
+   "Dopus is the mentor of Vonal.",
+   "Vonal owes money to Dopus.",
+   "Keguz belongs to the Tide guild and lives in Pell.",
+   "Keguz owes money to Dopus.",
+   "Kekul belongs to the Thorn guild and lives in Oru.",
+   "Dopus belongs to the Ember guild and lives in Pell.",
+   "Keguz is the mentor of Kekul.",
+   "Kotaf is the mentor of Motur.",
+   "Kotaf owes money to Keguz."
+  ],
+  "questions": [
+   {
+    "kind": "debt_mentor",
+    "q": "Who mentors the person that Kekul owes money to?",
+    "answer": "Kotaf",
+    "subject": "Kekul"
+   },
+   {
+    "kind": "mentor2",
+    "q": "Who is the mentor of Kekul's mentor?",
+    "answer": "Motur",
+    "subject": "Kekul"
+   }
+  ]
+ },
+ {
+  "id": "w3",
+  "people": [
+   "Gorom",
+   "Tovok",
+   "Razog",
+   "Pufab",
+   "Nezir",
+   "Tuniv"
+  ],
+  "facts": [
+   "Nezir owes money to Razog.",
+   "Tuniv belongs to the Thorn guild and lives in Vask.",
+   "Tovok belongs to the Ember guild and lives in Vask.",
+   "Razog is the mentor of Nezir.",
+   "Gorom belongs to the Tide guild and lives in Oru.",
+   "Pufab owes money to Tovok.",
+   "Tovok owes money to Razog.",
+   "Pufab belongs to the Tide guild and lives in Vask.",
+   "Razog belongs to the Ember guild and lives in Oru.",
+   "Tuniv is the mentor of Tovok.",
+   "Nezir belongs to the Thorn guild and lives in Vask.",
+   "Gorom owes money to Tovok.",
+   "Tovok is the mentor of Gorom.",
+   "Tuniv owes money to Nezir.",
+   "Razog owes money to Pufab.",
+   "Pufab is the mentor of Tuniv.",
+   "Gorom is the mentor of Razog."
+  ],
+  "questions": [
+   {
+    "kind": "mentor2",
+    "q": "Who is the mentor of Tovok's mentor?",
+    "answer": "Pufab",
+    "subject": "Tovok"
+   },
+   {
+    "kind": "debt_mentor",
+    "q": "Who mentors the person that Tuniv owes money to?",
+    "answer": "Razog",
+    "subject": "Tuniv"
+   },
+   {
+    "kind": "owes_samecity",
+    "q": "Who owes money to Tovok and lives in the same city as Tovok?",
+    "answer": "Pufab",
+    "subject": "Tovok"
+   }
+  ]
+ }
+]

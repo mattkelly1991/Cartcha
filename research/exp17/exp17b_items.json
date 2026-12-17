@@ -1,0 +1,346 @@
+[
+ {
+  "id": "m_fast",
+  "prop": "fast",
+  "tokens": [
+   "kurob",
+   "sigez",
+   "kesug",
+   "bubiz",
+   "perut",
+   "zidur"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_stupid",
+  "prop": "stupid",
+  "tokens": [
+   "ginel",
+   "guput",
+   "mibus",
+   "deteb",
+   "vigun",
+   "vodif"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_round",
+  "prop": "round",
+  "tokens": [
+   "mizom",
+   "gitet",
+   "fonus",
+   "fivag",
+   "masiv",
+   "tuzeb"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_tiny",
+  "prop": "tiny",
+  "tokens": [
+   "lagel",
+   "pipup",
+   "dovav",
+   "favov",
+   "gokab",
+   "misab"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_sour",
+  "prop": "sour",
+  "tokens": [
+   "gavus",
+   "kapag",
+   "sakek",
+   "gakog",
+   "vavud",
+   "zadog"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_dangerous",
+  "prop": "dangerous",
+  "tokens": [
+   "gopon",
+   "daguz",
+   "dafus",
+   "ziven",
+   "remod",
+   "ramer"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_wet",
+  "prop": "wet",
+  "tokens": [
+   "sigam",
+   "tibup",
+   "binak",
+   "vevis",
+   "tuvep",
+   "gitel"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_expensive",
+  "prop": "expensive",
+  "tokens": [
+   "zevak",
+   "timuv",
+   "bomiz",
+   "movak",
+   "nadob",
+   "fesig"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_royal",
+  "prop": "royal",
+  "tokens": [
+   "munez",
+   "torol",
+   "kisof",
+   "dubod",
+   "dibab",
+   "lefir"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_loud",
+  "prop": "loud",
+  "tokens": [
+   "gisos",
+   "malop",
+   "kavip",
+   "kotep",
+   "sipug",
+   "tifet"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_cold",
+  "prop": "cold",
+  "tokens": [
+   "fabot",
+   "livif",
+   "rovek",
+   "nilis",
+   "gitan",
+   "nikos"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_sleepy",
+  "prop": "sleepy",
+  "tokens": [
+   "ruveg",
+   "neveg",
+   "kopet",
+   "rozir",
+   "nivef",
+   "keres"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_ancient",
+  "prop": "ancient",
+  "tokens": [
+   "dogup",
+   "sozof",
+   "ribus",
+   "bopiv",
+   "rotib",
+   "sorof"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_magical",
+  "prop": "magical",
+  "tokens": [
+   "vorek",
+   "zifal",
+   "femof",
+   "nonop",
+   "gurad",
+   "meset"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_evil",
+  "prop": "evil",
+  "tokens": [
+   "fagud",
+   "tunus",
+   "basol",
+   "zinur",
+   "pavik",
+   "fobol"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "m_heavy",
+  "prop": "heavy",
+  "tokens": [
+   "futup",
+   "negog",
+   "sutit",
+   "faruv",
+   "kukuz",
+   "fetof"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "c_spicy",
+  "prop": "spicy",
+  "tokens": [
+   "snaenk",
+   "twou",
+   "pla",
+   "flong",
+   "fnooff",
+   "queemb"
+  ],
+  "kind": "control",
+  "canonical": [
+   "pla",
+   "twou",
+   "flong",
+   "queemb",
+   "snaenk",
+   "fnooff"
+  ]
+ },
+ {
+  "id": "m_slippery",
+  "prop": "slippery",
+  "tokens": [
+   "norut",
+   "bimez",
+   "nigod",
+   "pusot",
+   "lupig",
+   "tadur"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "c_stupid",
+  "prop": "stupid",
+  "tokens": [
+   "floald",
+   "glyaz",
+   "vrau",
+   "oui",
+   "glaush",
+   "dret"
+  ],
+  "kind": "control",
+  "canonical": [
+   "oui",
+   "dret",
+   "vrau",
+   "glyaz",
+   "floald",
+   "glaush"
+  ]
+ },
+ {
+  "id": "m_gentle",
+  "prop": "gentle",
+  "tokens": [
+   "pimap",
+   "sufud",
+   "veroz",
+   "gokuv",
+   "losan",
+   "mikat"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "c_magic",
+  "prop": "magical",
+  "tokens": [
+   "wuxoop",
+   "ykoang",
+   "throoss",
+   "braux",
+   "trut",
+   "wuxamb"
+  ],
+  "kind": "control",
+  "canonical": [
+   "trut",
+   "braux",
+   "ykoang",
+   "wuxamb",
+   "wuxoop",
+   "throoss"
+  ]
+ },
+ {
+  "id": "m_sharp",
+  "prop": "sharp",
+  "tokens": [
+   "felim",
+   "fazuk",
+   "fabat",
+   "zital",
+   "bukoz",
+   "kanub"
+  ],
+  "kind": "matched"
+ },
+ {
+  "id": "c_ancient",
+  "prop": "ancient",
+  "tokens": [
+   "cloox",
+   "snou",
+   "zziss",
+   "kra",
+   "thraunk",
+   "thrae"
+  ],
+  "kind": "control",
+  "canonical": [
+   "kra",
+   "snou",
+   "zziss",
+   "cloox",
+   "thrae",
+   "thraunk"
+  ]
+ },
+ {
+  "id": "m_spicy",
+  "prop": "spicy",
+  "tokens": [
+   "zulef",
+   "nogut",
+   "zuvob",
+   "daner",
+   "gutod",
+   "labub"
+  ],
+  "kind": "matched"
+ }
+]

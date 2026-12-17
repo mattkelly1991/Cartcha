@@ -1,46 +1,52 @@
 # CARTCHA Demo
 
 A working **reverse-CAPTCHA**: a reCAPTCHA-style widget whose toggle reads **"I am not a human."**
-Click it, get a challenge, and only a Large Language Model can pass. Humans (and hand-written
-scripts) are indistinguishable from random guessing and get bounced.
+Click it and you get a generated town chronicle plus 15 multi-hop questions with a 90-second deadline.
+A frontier LLM answers in one call; a person can't read and cross-reference that fast, and hand-written
+parsers fail on LLM-rendered prose (Exp 19).
 
 ## Run it
 
 ```bash
 cd demo
 npm install
-npm start
-# open http://localhost:3000
+npm start      # open http://localhost:3000
+npm test       # world generation, stateless verify, deadline, replay, receipts
+npm run attack # legacy ranking battery vs script baselines
 ```
 
 On the page:
 
-- Flip the **"I am not a human"** toggle and a challenge appears — **no buttons, no hints.**
-  A human is stuck; only an LLM can rank the tokens.
-- **Agent path** — an AI driving the browser reads `window.cartcha.challengeData` and calls
-  `window.cartcha.submit(answers)`. On pass you reach the gated success page.
+- Flip the **"I am not a human"** toggle and the challenge appears. **There are no buttons and no hints.**
+- **Agent path:** an AI driving the browser reads `window.cartcha.challengeData` and calls
+  `window.cartcha.submit({ q1: 'answer', ... })`. On pass you reach the gated success page.
 
 ## How it works
 
-1. `POST /api/challenge` mints N sets of *anchorless nonsense tokens*, each with a property
-   (e.g. *ancient*). Tokens are shuffled; the canonical ordering never leaves the server.
-2. The solver ranks each set **least → most** of the property.
-3. `POST /api/verify` scores the submission by **mean Kendall-τ vs the canonical ordering**.
-   Pass if `τ ≥ θ` (default `0.4`). LLMs converge (τ ≈ +0.8); humans scatter (τ ≈ 0).
-4. A pass returns a one-time, HMAC-signed credential. Challenges are **one-shot** and
-   **time-boxed** (anti-replay). The success page validates the credential via `/api/result`.
+1. `POST /api/challenge` draws a fresh nonce. The world (30 people, trades, guilds, cities, mentor
+   and debt relations) and its questions are derived from `HMAC(secret, nonce)`, then rendered as prose.
+2. The solver answers each question with one word (a name, trade or city).
+3. `POST /api/verify` re-derives the world from the nonce, so **no answers are stored**. It checks the
+   deadline and one-shot use, and passes if at least `minCorrect` (default 13 of 15) answers are right.
+4. A pass returns an HMAC-signed credential; the success page validates it via `/api/result`.
+5. *(Optional)* The client can attach an **attested inference receipt** proving which model answered
+   (see `cartcha/receipts.js` and INTEGRATION.md).
 
-Why it works — and the experiments behind the golden keys and the threshold — is in
-[`../docs/RESEARCH_NOTES.md`](../docs/RESEARCH_NOTES.md) (§6.6, Exp 16a–16c).
+The research behind each choice is in [`../docs/RESEARCH_NOTES.md`](../docs/RESEARCH_NOTES.md):
+Exp 17 (why the ranking primitive was retired as the default) and Exp 18–19 (why worlds).
 
 ## What's shippable vs demo
 
 | Part | Role |
 |------|------|
 | `public/cartcha.js`, `public/cartcha.css` | **Shippable widget** |
-| `cartcha/core.js` | **Shippable verifier** (mint + Kendall-τ + HMAC tokens) |
-| `cartcha/battery.json` | Pre-minted, convergence-validated golden keys |
-| `cartcha/providers/` | Pluggable minter (static default; LLM on-the-fly opt-in) |
+| `cartcha/core.js` | **Shippable verifier** (mint, stateless world verify, ranking verify, HMAC tokens) |
+| `cartcha/worlds.js` | Seeded world + question generator, demo template renderer |
+| `cartcha/receipts.js` | Attested inference receipt verifier (prototype provenance lane) |
+| `cartcha/providers/` | LLM world renderer (self-hosted), ranking minters |
+| `cartcha/battery.json`, `cartcha/attacks.js` | Legacy ranking keys and their script-baseline gate |
+| `scripts/attack.js` | `npm run attack` — every baseline vs the ranking key pool |
+| `test/` | `npm test` |
 | `public/index.html`, `public/success.html` | Demo scaffolding only |
 | `server.js` | Demo host (mounts the verifier router at `/api`) |
 
@@ -50,11 +56,11 @@ Set `CARTCHA_MODE` (or pass `mode` to `createCartchaRouter`). All three expose t
 
 | Mode | What it does | Config |
 |------|--------------|--------|
-| `demo` *(default)* | Built-in pre-validated golden battery. Zero config, no network. | — |
-| `self-hosted` | Bring your OWN LLM — mints + verifies locally on your infra. | `CARTCHA_LLM_ENDPOINT`, `CARTCHA_LLM_KEY`, `CARTCHA_LLM_MODEL` |
+| `demo` *(default)* | **Template-rendered** worlds. Zero config, no network. Templates are public, so a template-aware script passes (Exp 19: 13/15). For trying it out only. | — |
+| `self-hosted` | Your LLM renders each world as varied prose and self-checks it. Use this for real traffic. | `CARTCHA_LLM_ENDPOINT`, `CARTCHA_LLM_KEY`, `CARTCHA_LLM_MODEL` |
 | `hosted` | Managed CARTCHA API (pay-as-you-go, **coming soon**). Your server just proxies. | `CARTCHA_HOSTED_KEY` (`CARTCHA_HOSTED_URL` optional) |
 
-### Self-hosted: minting on the fly with your LLM
+### Self-hosted: LLM-rendered worlds
 
 Copy `.env.example` → `.env` and set:
 
@@ -65,9 +71,9 @@ CARTCHA_LLM_KEY=sk-...
 CARTCHA_LLM_MODEL=gpt-4o-mini
 ```
 
-See `cartcha/providers/llm.js` for the interface and the (important) note that real security
-needs **cross-vendor** convergence + human-scatter, not one model's self-consistency. If the
-LLM minter is misconfigured or fails, the server logs a warning and falls back to static.
+Each world costs two LLM calls at mint time (render, then self-check), and a pool of
+`CARTCHA_WORLD_POOL` worlds is kept ready. Self-hosted never serves template prose: if no rendered world
+is ready, `/challenge` returns `503` with `Retry-After`. Size the pool for your traffic bursts.
 
 ### Hosted: managed API
 
@@ -81,5 +87,10 @@ See `cartcha/hosted.js`.
 
 ## Tuning
 
-`cartcha/core.js` → `CONFIG`: `itemsPerChallenge` (N), `threshold` (θ), TTLs. With N=6 and θ=0.4,
-a guessing human passes ≈ 1 in 21,000; more items drive that arbitrarily low (see Exp 16c).
+`cartcha/core.js` → `CONFIG.world`: `deadlineMs` (90 s), `minCorrect` (13), `questions` (15), `people`
+(30), and `tier` (2 adds 3-hop questions to raise the minimum-model bar). In Exp 19 every panel model,
+including Haiku and GPT Luna, scored 15/15, so tier 1 is not a model-size filter. Answers come from
+small sets (5 trades, 4 cities, 30 names), so a random guesser needs ≥13/15 and essentially never passes.
+
+Set `CARTCHA_CHALLENGE=ranking` for the legacy nonsense-ranking challenge (5 keys, θ=0.4; a random
+guesser passes 1 in 187, and a learned imitator can do much better; Exp 17).
